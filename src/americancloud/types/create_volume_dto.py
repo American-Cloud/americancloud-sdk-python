@@ -17,6 +17,10 @@ class CreateVolumeDto(UniversalBaseModel):
     size_gb: typing_extensions.Annotated[
         int, FieldMetadata(alias="sizeGb"), pydantic.Field(alias="sizeGb", description="The size of the volume in GB")
     ]
+    """
+    The size of the volume in GB
+    """
+
     region: str = pydantic.Field()
     """
     Label of the region where the volume will be created

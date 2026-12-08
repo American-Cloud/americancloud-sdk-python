@@ -25,9 +25,17 @@ class CreateVmDto(UniversalBaseModel):
     vm_package: typing_extensions.Annotated[
         str, FieldMetadata(alias="vmPackage"), pydantic.Field(alias="vmPackage", description="VM package label")
     ]
+    """
+    VM package label
+    """
+
     vm_specs: typing_extensions.Annotated[
         VmSpecsDto, FieldMetadata(alias="vmSpecs"), pydantic.Field(alias="vmSpecs", description="VM specifications")
     ]
+    """
+    VM specifications
+    """
+
     image: str = pydantic.Field()
     """
     Image label to use for the VM
@@ -43,6 +51,10 @@ class CreateVmDto(UniversalBaseModel):
         FieldMetadata(alias="subscriptionPeriod"),
         pydantic.Field(alias="subscriptionPeriod", description="Subscription period"),
     ]
+    """
+    Subscription period
+    """
+
     tags: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     List of tags to add to the VM
@@ -66,6 +78,9 @@ class CreateVmDto(UniversalBaseModel):
             description="Optional network access configuration applied after the VM is created. Only honored when no `network` is provided (i.e. an isolated network is auto-created). Applies the requested outbound traffic setting and adds port forwarding + firewall rules for the requested inbound ports against the network's public IP.",
         ),
     ] = None
+    """
+    Optional network access configuration applied after the VM is created. Only honored when no `network` is provided (i.e. an isolated network is auto-created). Applies the requested outbound traffic setting and adds port forwarding + firewall rules for the requested inbound ports against the network's public IP.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

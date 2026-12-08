@@ -20,6 +20,10 @@ class NetworkAclRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="aclListId"),
         pydantic.Field(alias="aclListId", description="Identifier of the ACL list the rule belongs to."),
     ]
+    """
+    Identifier of the ACL list the rule belongs to.
+    """
+
     number: int = pydantic.Field()
     """
     Rule number. Determines evaluation order within the ACL list.
@@ -38,6 +42,10 @@ class NetworkAclRuleResponseDto(UniversalBaseModel):
             description="Remote CIDR — source CIDR for `Ingress` rules, destination CIDR for `Egress` rules.",
         ),
     ]
+    """
+    Remote CIDR — source CIDR for `Ingress` rules, destination CIDR for `Egress` rules.
+    """
+
     action: str = pydantic.Field()
     """
     Whether matching traffic is allowed or denied.
@@ -48,31 +56,54 @@ class NetworkAclRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="trafficType"),
         pydantic.Field(alias="trafficType", description="Direction of traffic the rule applies to."),
     ]
+    """
+    Direction of traffic the rule applies to.
+    """
+
     start_port: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="startPort"),
         pydantic.Field(alias="startPort", description="Start of the port range. Used for `TCP` and `UDP` protocols."),
     ] = None
+    """
+    Start of the port range. Used for `TCP` and `UDP` protocols.
+    """
+
     end_port: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="endPort"),
         pydantic.Field(alias="endPort", description="End of the port range. Used for `TCP` and `UDP` protocols."),
     ] = None
+    """
+    End of the port range. Used for `TCP` and `UDP` protocols.
+    """
+
     icmp_type: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="icmpType"),
         pydantic.Field(alias="icmpType", description="ICMP message type. Used for the `ICMP` protocol."),
     ] = None
+    """
+    ICMP message type. Used for the `ICMP` protocol.
+    """
+
     icmp_code: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="icmpCode"),
         pydantic.Field(alias="icmpCode", description="ICMP message code. Used for the `ICMP` protocol."),
     ] = None
+    """
+    ICMP message code. Used for the `ICMP` protocol.
+    """
+
     created_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the rule was created."),
     ] = None
+    """
+    When the rule was created.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

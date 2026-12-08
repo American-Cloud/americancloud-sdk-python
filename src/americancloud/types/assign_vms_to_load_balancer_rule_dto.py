@@ -14,6 +14,9 @@ class AssignVmsToLoadBalancerRuleDto(UniversalBaseModel):
         FieldMetadata(alias="vmIds"),
         pydantic.Field(alias="vmIds", description="Identifiers of the VMs to attach as backends for the rule."),
     ]
+    """
+    Identifiers of the VMs to attach as backends for the rule.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

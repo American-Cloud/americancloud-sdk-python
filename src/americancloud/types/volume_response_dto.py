@@ -23,6 +23,10 @@ class VolumeResponseDto(UniversalBaseModel):
     size_gb: typing_extensions.Annotated[
         int, FieldMetadata(alias="sizeGb"), pydantic.Field(alias="sizeGb", description="Size of the volume in GB")
     ]
+    """
+    Size of the volume in GB
+    """
+
     status: str = pydantic.Field()
     """
     Current status of the volume
@@ -33,6 +37,10 @@ class VolumeResponseDto(UniversalBaseModel):
         FieldMetadata(alias="vmId"),
         pydantic.Field(alias="vmId", description="ID of the VM the volume is attached to. Null for detached volumes."),
     ] = None
+    """
+    ID of the VM the volume is attached to. Null for detached volumes.
+    """
+
     region: str = pydantic.Field()
     """
     Label of the region where the volume is located
@@ -43,6 +51,9 @@ class VolumeResponseDto(UniversalBaseModel):
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the volume was created"),
     ]
+    """
+    When the volume was created
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

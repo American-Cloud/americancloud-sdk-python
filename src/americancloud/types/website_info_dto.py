@@ -19,11 +19,19 @@ class WebsiteInfoDto(UniversalBaseModel):
         FieldMetadata(alias="siteUrl"),
         pydantic.Field(alias="siteUrl", description="Full URL of the WordPress site."),
     ]
+    """
+    Full URL of the WordPress site.
+    """
+
     site_name: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="siteName"),
         pydantic.Field(alias="siteName", description="Site title configured in WordPress."),
     ]
+    """
+    Site title configured in WordPress.
+    """
+
     description: str = pydantic.Field()
     """
     Tagline or short description configured in WordPress.
@@ -46,26 +54,46 @@ class WebsiteInfoDto(UniversalBaseModel):
             alias="isTemporaryDomain", description="Whether the site is served on a temporary platform-provided domain."
         ),
     ]
+    """
+    Whether the site is served on a temporary platform-provided domain.
+    """
+
     is_main_domain: typing_extensions.Annotated[
         bool,
         FieldMetadata(alias="isMainDomain"),
         pydantic.Field(alias="isMainDomain", description="Whether this site is the primary domain for the instance."),
     ]
+    """
+    Whether this site is the primary domain for the instance.
+    """
+
     is_staging: typing_extensions.Annotated[
         bool,
         FieldMetadata(alias="isStaging"),
         pydantic.Field(alias="isStaging", description="Whether this site is a staging site."),
     ]
+    """
+    Whether this site is a staging site.
+    """
+
     database_size_bytes: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="databaseSizeBytes"),
         pydantic.Field(alias="databaseSizeBytes", description="Current database size for the site, in bytes."),
     ]
+    """
+    Current database size for the site, in bytes.
+    """
+
     files_size_bytes: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="filesSizeBytes"),
         pydantic.Field(alias="filesSizeBytes", description="Current files-on-disk size for the site, in bytes."),
     ]
+    """
+    Current files-on-disk size for the site, in bytes.
+    """
+
     plugin_updates_available: typing_extensions.Annotated[
         typing.Optional[float],
         FieldMetadata(alias="pluginUpdatesAvailable"),
@@ -73,16 +101,27 @@ class WebsiteInfoDto(UniversalBaseModel):
             alias="pluginUpdatesAvailable", description="Number of installed plugins with updates available."
         ),
     ] = None
+    """
+    Number of installed plugins with updates available.
+    """
+
     theme_updates_available: typing_extensions.Annotated[
         typing.Optional[float],
         FieldMetadata(alias="themeUpdatesAvailable"),
         pydantic.Field(alias="themeUpdatesAvailable", description="Number of installed themes with updates available."),
     ] = None
+    """
+    Number of installed themes with updates available.
+    """
+
     wordpress_version: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="wordpressVersion"),
         pydantic.Field(alias="wordpressVersion", description="Version of WordPress currently installed."),
     ] = None
+    """
+    Version of WordPress currently installed.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

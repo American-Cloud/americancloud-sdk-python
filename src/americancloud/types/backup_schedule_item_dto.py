@@ -20,16 +20,28 @@ class BackupScheduleItemDto(UniversalBaseModel):
         FieldMetadata(alias="backupMethod"),
         pydantic.Field(alias="backupMethod", description="Backup method to use for runs of this schedule."),
     ]
+    """
+    Backup method to use for runs of this schedule.
+    """
+
     cron_expression: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="cronExpression"),
         pydantic.Field(alias="cronExpression", description="Cron expression describing when the schedule fires."),
     ]
+    """
+    Cron expression describing when the schedule fires.
+    """
+
     retention_period: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="retentionPeriod"),
         pydantic.Field(alias="retentionPeriod", description="How long to keep each backup produced by this schedule."),
     ] = None
+    """
+    How long to keep each backup produced by this schedule.
+    """
+
     enabled: typing.Optional[bool] = pydantic.Field(default=None)
     """
     Whether this schedule is active.

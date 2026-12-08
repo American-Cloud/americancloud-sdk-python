@@ -37,26 +37,45 @@ class KubernetesNodeResponse(UniversalBaseModel):
         FieldMetadata(alias="ipAddress"),
         pydantic.Field(alias="ipAddress", description="Private IP address assigned to the node."),
     ] = None
+    """
+    Private IP address assigned to the node.
+    """
+
     cpu_cores: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="cpuCores"),
         pydantic.Field(alias="cpuCores", description="Number of virtual CPU cores allocated to the node."),
     ]
+    """
+    Number of virtual CPU cores allocated to the node.
+    """
+
     memory_mb: typing_extensions.Annotated[
         int,
         FieldMetadata(alias="memoryMb"),
         pydantic.Field(alias="memoryMb", description="Memory allocated to the node, in megabytes."),
     ]
+    """
+    Memory allocated to the node, in megabytes.
+    """
+
     root_volume: typing_extensions.Annotated[
         KubernetesNodeRootVolume,
         FieldMetadata(alias="rootVolume"),
         pydantic.Field(alias="rootVolume", description="Root disk attached to the node."),
     ]
+    """
+    Root disk attached to the node.
+    """
+
     created_at: typing_extensions.Annotated[
         dt.datetime,
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the node was provisioned."),
     ]
+    """
+    When the node was provisioned.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -22,9 +22,16 @@ class AccountUserSummaryDto(UniversalBaseModel):
     first_name: typing_extensions.Annotated[
         str, FieldMetadata(alias="firstName"), pydantic.Field(alias="firstName", description="First name.")
     ]
+    """
+    First name.
+    """
+
     last_name: typing_extensions.Annotated[
         str, FieldMetadata(alias="lastName"), pydantic.Field(alias="lastName", description="Last name.")
     ]
+    """
+    Last name.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

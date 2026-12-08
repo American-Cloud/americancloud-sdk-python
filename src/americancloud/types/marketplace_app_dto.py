@@ -24,6 +24,9 @@ class MarketplaceAppDto(UniversalBaseModel):
         FieldMetadata(alias="docsUrl"),
         pydantic.Field(alias="docsUrl", description="Link to the app's docs page. May be null if not configured."),
     ] = None
+    """
+    Link to the app's docs page. May be null if not configured.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

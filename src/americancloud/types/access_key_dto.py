@@ -14,11 +14,18 @@ class AccessKeyDto(UniversalBaseModel):
         FieldMetadata(alias="accessKey"),
         pydantic.Field(alias="accessKey", description="S3 access key identifier."),
     ]
+    """
+    S3 access key identifier.
+    """
+
     secret_key: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="secretKey"),
         pydantic.Field(alias="secretKey", description="S3 secret key paired with the access key."),
     ]
+    """
+    S3 secret key paired with the access key.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

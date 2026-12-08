@@ -54,6 +54,10 @@ class DetailedIsolatedNetworkResponseDto(UniversalBaseModel):
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="Network creation date"),
     ] = None
+    """
+    Network creation date
+    """
+
     type: str = pydantic.Field()
     """
     Network type
@@ -64,6 +68,10 @@ class DetailedIsolatedNetworkResponseDto(UniversalBaseModel):
         FieldMetadata(alias="aclType"),
         pydantic.Field(alias="aclType", description="Type of the ACL list"),
     ] = None
+    """
+    Type of the ACL list
+    """
+
     default_egress_policy: typing_extensions.Annotated[
         typing.Optional[DetailedIsolatedNetworkResponseDtoDefaultEgressPolicy],
         FieldMetadata(alias="defaultEgressPolicy"),
@@ -72,11 +80,18 @@ class DetailedIsolatedNetworkResponseDto(UniversalBaseModel):
             description="How outbound traffic is treated when this network has no egress rules. `allow` means all outbound traffic is permitted and each egress rule blocks what it matches; `deny` means all outbound traffic is blocked and each egress rule permits what it matches. Fixed when the network is created and cannot be changed afterwards. Omitted when unknown.",
         ),
     ] = None
+    """
+    How outbound traffic is treated when this network has no egress rules. `allow` means all outbound traffic is permitted and each egress rule blocks what it matches; `deny` means all outbound traffic is blocked and each egress rule permits what it matches. Fixed when the network is created and cannot be changed afterwards. Omitted when unknown.
+    """
+
     ip_addresses: typing_extensions.Annotated[
         typing.List[str],
         FieldMetadata(alias="ipAddresses"),
         pydantic.Field(alias="ipAddresses", description="IP addresses associated with this network"),
     ]
+    """
+    IP addresses associated with this network
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

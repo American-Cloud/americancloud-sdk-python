@@ -27,6 +27,10 @@ class VmDiskResizeResponseDto(UniversalBaseModel):
             description="True when the VM was running and `reboot=true`, so the new disk size was applied via a reboot. False otherwise (VM was already stopped, or `reboot=false`, or the reboot step failed — see `message`).",
         ),
     ]
+    """
+    True when the VM was running and `reboot=true`, so the new disk size was applied via a reboot. False otherwise (VM was already stopped, or `reboot=false`, or the reboot step failed — see `message`).
+    """
+
     message: typing.Optional[str] = pydantic.Field(default=None)
     """
     Present only when the disk resize succeeded but the follow-up reboot failed; surfaces a remediation hint to the caller.

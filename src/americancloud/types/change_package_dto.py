@@ -14,6 +14,9 @@ class ChangePackageDto(UniversalBaseModel):
         FieldMetadata(alias="packageLabel"),
         pydantic.Field(alias="packageLabel", description="New package label to upgrade to"),
     ]
+    """
+    New package label to upgrade to
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -25,21 +25,36 @@ class BucketDto(UniversalBaseModel):
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the bucket was created."),
     ]
+    """
+    When the bucket was created.
+    """
+
     num_objects: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="numObjects"),
         pydantic.Field(alias="numObjects", description="Number of objects stored in the bucket."),
     ]
+    """
+    Number of objects stored in the bucket.
+    """
+
     size_kb: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="sizeKb"),
         pydantic.Field(alias="sizeKb", description="Total size of objects in the bucket, in kilobytes."),
     ]
+    """
+    Total size of objects in the bucket, in kilobytes.
+    """
+
     s3path: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="s3Path"),
         pydantic.Field(alias="s3Path", description="S3-compatible path to the bucket."),
     ]
+    """
+    S3-compatible path to the bucket.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

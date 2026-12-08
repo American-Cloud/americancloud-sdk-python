@@ -14,31 +14,54 @@ class WordPressPackageMetadataDto(UniversalBaseModel):
         FieldMetadata(alias="diskGb"),
         pydantic.Field(alias="diskGb", description="Disk space included with the package, in gigabytes."),
     ]
+    """
+    Disk space included with the package, in gigabytes.
+    """
+
     num_sites: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="numSites"),
         pydantic.Field(alias="numSites", description="Number of sites the package allows."),
     ]
+    """
+    Number of sites the package allows.
+    """
+
     bandwidth_gb: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="bandwidthGb"),
         pydantic.Field(alias="bandwidthGb", description="Monthly bandwidth allowance, in gigabytes."),
     ]
+    """
+    Monthly bandwidth allowance, in gigabytes.
+    """
+
     visits_monthly: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="visitsMonthly"),
         pydantic.Field(alias="visitsMonthly", description="Monthly visits the package is sized for."),
     ]
+    """
+    Monthly visits the package is sized for.
+    """
+
     marketing_subtitle: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="marketingSubtitle"),
         pydantic.Field(alias="marketingSubtitle", description="Short marketing subtitle shown on package selection."),
     ] = None
+    """
+    Short marketing subtitle shown on package selection.
+    """
+
     promo_badge: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="promoBadge"),
         pydantic.Field(alias="promoBadge", description="Optional promotional badge text shown on the package card."),
     ] = None
+    """
+    Optional promotional badge text shown on the package card.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

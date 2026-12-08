@@ -15,11 +15,19 @@ class KubernetesNodePool(UniversalBaseModel):
         FieldMetadata(alias="controlNodes"),
         pydantic.Field(alias="controlNodes", description="Number of control-plane nodes in the cluster."),
     ]
+    """
+    Number of control-plane nodes in the cluster.
+    """
+
     worker_nodes: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="workerNodes"),
         pydantic.Field(alias="workerNodes", description="Number of worker nodes in the cluster."),
     ]
+    """
+    Number of worker nodes in the cluster.
+    """
+
     autoscaling_enabled: typing_extensions.Annotated[
         bool,
         FieldMetadata(alias="autoscalingEnabled"),
@@ -28,16 +36,28 @@ class KubernetesNodePool(UniversalBaseModel):
             description="Whether the cluster scales worker nodes automatically based on load.",
         ),
     ]
+    """
+    Whether the cluster scales worker nodes automatically based on load.
+    """
+
     min_workers: typing_extensions.Annotated[
         typing.Optional[float],
         FieldMetadata(alias="minWorkers"),
         pydantic.Field(alias="minWorkers", description="Floor for worker-node count when autoscaling is enabled."),
     ] = None
+    """
+    Floor for worker-node count when autoscaling is enabled.
+    """
+
     max_workers: typing_extensions.Annotated[
         typing.Optional[float],
         FieldMetadata(alias="maxWorkers"),
         pydantic.Field(alias="maxWorkers", description="Ceiling for worker-node count when autoscaling is enabled."),
     ] = None
+    """
+    Ceiling for worker-node count when autoscaling is enabled.
+    """
+
     cpu_cores: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="cpuCores"),
@@ -46,6 +66,10 @@ class KubernetesNodePool(UniversalBaseModel):
             description="Number of virtual CPU cores allocated to each worker node (deprecated, use worker.cpuCores, or control.cpuCores for a control-plane node).",
         ),
     ]
+    """
+    Number of virtual CPU cores allocated to each worker node (deprecated, use worker.cpuCores, or control.cpuCores for a control-plane node).
+    """
+
     memory_mb: typing_extensions.Annotated[
         int,
         FieldMetadata(alias="memoryMb"),
@@ -54,6 +78,10 @@ class KubernetesNodePool(UniversalBaseModel):
             description="Memory allocated to each worker node, in megabytes (deprecated, use worker.memoryMb, or control.memoryMb for a control-plane node).",
         ),
     ]
+    """
+    Memory allocated to each worker node, in megabytes (deprecated, use worker.memoryMb, or control.memoryMb for a control-plane node).
+    """
+
     control: KubernetesNodeTypeSpec = pydantic.Field()
     """
     Package and size of each control-plane node.

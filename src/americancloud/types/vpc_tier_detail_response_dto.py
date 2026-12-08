@@ -54,6 +54,10 @@ class VpcTierDetailResponseDto(UniversalBaseModel):
             description="Identifier of the ACL applied to this tier. Absent when no custom ACL is attached.",
         ),
     ] = None
+    """
+    Identifier of the ACL applied to this tier. Absent when no custom ACL is attached.
+    """
+
     acl_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="aclName"),
@@ -61,6 +65,10 @@ class VpcTierDetailResponseDto(UniversalBaseModel):
             alias="aclName", description="Name of the ACL applied to this tier. Absent when no custom ACL is attached."
         ),
     ] = None
+    """
+    Name of the ACL applied to this tier. Absent when no custom ACL is attached.
+    """
+
     region: str = pydantic.Field()
     """
     Region where the tier is located
@@ -71,16 +79,27 @@ class VpcTierDetailResponseDto(UniversalBaseModel):
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="Tier creation date"),
     ] = None
+    """
+    Tier creation date
+    """
+
     vpc_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="vpcId"),
         pydantic.Field(alias="vpcId", description="Identifier of the VPC that contains this tier"),
     ]
+    """
+    Identifier of the VPC that contains this tier
+    """
+
     vpc_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="vpcName"),
         pydantic.Field(alias="vpcName", description="Name of the VPC that contains this tier"),
     ] = None
+    """
+    Name of the VPC that contains this tier
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -17,6 +17,10 @@ class ChangePackageEstimateDto(UniversalBaseModel):
             alias="proratedCharge", description="Amount charged now for the rest of the current billing period."
         ),
     ]
+    """
+    Amount charged now for the rest of the current billing period.
+    """
+
     monthly_difference: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="monthlyDifference"),
@@ -25,6 +29,10 @@ class ChangePackageEstimateDto(UniversalBaseModel):
             description="Difference between the new and current monthly rates, before any discount.",
         ),
     ]
+    """
+    Difference between the new and current monthly rates, before any discount.
+    """
+
     discount: typing.Optional[float] = pydantic.Field(default=None)
     """
     Amount taken off by an account discount. Omitted when no discount applies.
@@ -35,11 +43,18 @@ class ChangePackageEstimateDto(UniversalBaseModel):
         FieldMetadata(alias="periodStart"),
         pydantic.Field(alias="periodStart", description="Start of the period the prorated charge covers."),
     ]
+    """
+    Start of the period the prorated charge covers.
+    """
+
     period_end: typing_extensions.Annotated[
         dt.datetime,
         FieldMetadata(alias="periodEnd"),
         pydantic.Field(alias="periodEnd", description="End of the period the prorated charge covers."),
     ]
+    """
+    End of the period the prorated charge covers.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

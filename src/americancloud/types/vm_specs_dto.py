@@ -17,9 +17,16 @@ class VmSpecsDto(UniversalBaseModel):
     memory_mb: typing_extensions.Annotated[
         int, FieldMetadata(alias="memoryMb"), pydantic.Field(alias="memoryMb", description="Memory in MB")
     ]
+    """
+    Memory in MB
+    """
+
     root_disk_gb: typing_extensions.Annotated[
         int, FieldMetadata(alias="rootDiskGb"), pydantic.Field(alias="rootDiskGb", description="Root disk size in GB")
     ]
+    """
+    Root disk size in GB
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -21,6 +21,10 @@ class MaxInstancesDto(UniversalBaseModel):
             alias="maxInstances", description="Maximum number of WordPress instances the account may create."
         ),
     ] = None
+    """
+    Maximum number of WordPress instances the account may create.
+    """
+
     message: typing.Optional[str] = pydantic.Field(default=None)
     """
     Error message describing why the operation failed.

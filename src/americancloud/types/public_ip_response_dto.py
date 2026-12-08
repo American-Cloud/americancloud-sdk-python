@@ -18,21 +18,37 @@ class PublicIpResponseDto(UniversalBaseModel):
     ip_address: typing_extensions.Annotated[
         str, FieldMetadata(alias="ipAddress"), pydantic.Field(alias="ipAddress", description="The public IPv4 address.")
     ]
+    """
+    The public IPv4 address.
+    """
+
     network_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="networkId"),
         pydantic.Field(alias="networkId", description="Identifier of the network the IP is associated with."),
     ]
+    """
+    Identifier of the network the IP is associated with.
+    """
+
     vm_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="vmId"),
         pydantic.Field(alias="vmId", description="Identifier of the VM the IP is assigned to via static NAT."),
     ] = None
+    """
+    Identifier of the VM the IP is assigned to via static NAT.
+    """
+
     vm_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="vmName"),
         pydantic.Field(alias="vmName", description="Name of the VM the IP is assigned to via static NAT."),
     ] = None
+    """
+    Name of the VM the IP is assigned to via static NAT.
+    """
+
     status: str = pydantic.Field()
     """
     Current lifecycle state of the IP address.
@@ -48,31 +64,55 @@ class PublicIpResponseDto(UniversalBaseModel):
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the IP was allocated."),
     ] = None
+    """
+    When the IP was allocated.
+    """
+
     is_source_nat: typing_extensions.Annotated[
         bool,
         FieldMetadata(alias="isSourceNat"),
         pydantic.Field(alias="isSourceNat", description="Whether this IP is used as the source NAT for its network."),
     ]
+    """
+    Whether this IP is used as the source NAT for its network.
+    """
+
     is_static_nat: typing_extensions.Annotated[
         typing.Optional[bool],
         FieldMetadata(alias="isStaticNat"),
         pydantic.Field(alias="isStaticNat", description="Whether this IP is configured as a static NAT."),
     ] = None
+    """
+    Whether this IP is configured as a static NAT.
+    """
+
     has_firewall_rules: typing_extensions.Annotated[
         typing.Optional[bool],
         FieldMetadata(alias="hasFirewallRules"),
         pydantic.Field(alias="hasFirewallRules", description="Whether any firewall rules currently reference this IP."),
     ] = None
+    """
+    Whether any firewall rules currently reference this IP.
+    """
+
     vpc_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="vpcId"),
         pydantic.Field(alias="vpcId", description="Identifier of the VPC the IP is associated with, when applicable."),
     ] = None
+    """
+    Identifier of the VPC the IP is associated with, when applicable.
+    """
+
     vpc_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="vpcName"),
         pydantic.Field(alias="vpcName", description="Name of the VPC the IP is associated with, when applicable."),
     ] = None
+    """
+    Name of the VPC the IP is associated with, when applicable.
+    """
+
     associated_network_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="associatedNetworkId"),
@@ -81,6 +121,10 @@ class PublicIpResponseDto(UniversalBaseModel):
             description="Identifier of the network tier the IP is attached to inside the parent VPC.",
         ),
     ] = None
+    """
+    Identifier of the network tier the IP is attached to inside the parent VPC.
+    """
+
     associated_network_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="associatedNetworkName"),
@@ -89,6 +133,9 @@ class PublicIpResponseDto(UniversalBaseModel):
             description="Name of the network tier the IP is attached to inside the parent VPC.",
         ),
     ] = None
+    """
+    Name of the network tier the IP is attached to inside the parent VPC.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

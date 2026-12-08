@@ -25,11 +25,19 @@ class LoadBalancerRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="publicPort"),
         pydantic.Field(alias="publicPort", description="Public port the load balancer listens on."),
     ]
+    """
+    Public port the load balancer listens on.
+    """
+
     private_port: typing_extensions.Annotated[
         int,
         FieldMetadata(alias="privatePort"),
         pydantic.Field(alias="privatePort", description="Port on the backend VMs that traffic is forwarded to."),
     ]
+    """
+    Port on the backend VMs that traffic is forwarded to.
+    """
+
     algorithm: str = pydantic.Field()
     """
     Algorithm used to distribute traffic across the backend VMs.
@@ -50,26 +58,45 @@ class LoadBalancerRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="ipAddressId"),
         pydantic.Field(alias="ipAddressId", description="Identifier of the public IP the rule is attached to."),
     ]
+    """
+    Identifier of the public IP the rule is attached to.
+    """
+
     ip_address: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="ipAddress"),
         pydantic.Field(alias="ipAddress", description="Public IP address the rule is attached to."),
     ]
+    """
+    Public IP address the rule is attached to.
+    """
+
     network_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="networkId"),
         pydantic.Field(alias="networkId", description="Identifier of the network the rule is associated with."),
     ]
+    """
+    Identifier of the network the rule is associated with.
+    """
+
     source_cidr_list: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="sourceCidrList"),
         pydantic.Field(alias="sourceCidrList", description="Source CIDR allowed to reach the load balancer."),
     ] = None
+    """
+    Source CIDR allowed to reach the load balancer.
+    """
+
     created_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the rule was created."),
     ] = None
+    """
+    When the rule was created.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

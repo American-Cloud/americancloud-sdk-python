@@ -22,6 +22,10 @@ class VmMetricSampleDto(UniversalBaseModel):
             alias="cpuUsagePct", description="CPU usage as a percentage (0–100), rounded to two decimal places."
         ),
     ]
+    """
+    CPU usage as a percentage (0–100), rounded to two decimal places.
+    """
+
     memory_usage_pct: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="memoryUsagePct"),
@@ -29,6 +33,9 @@ class VmMetricSampleDto(UniversalBaseModel):
             alias="memoryUsagePct", description="Memory usage as a percentage (0–100), rounded to two decimal places."
         ),
     ]
+    """
+    Memory usage as a percentage (0–100), rounded to two decimal places.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -25,21 +25,37 @@ class FirewallRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="startPort"),
         pydantic.Field(alias="startPort", description="Start of the port range the rule applies to."),
     ] = None
+    """
+    Start of the port range the rule applies to.
+    """
+
     end_port: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="endPort"),
         pydantic.Field(alias="endPort", description="End of the port range the rule applies to."),
     ] = None
+    """
+    End of the port range the rule applies to.
+    """
+
     ip_address_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="ipAddressId"),
         pydantic.Field(alias="ipAddressId", description="Identifier of the public IP the rule is attached to."),
     ]
+    """
+    Identifier of the public IP the rule is attached to.
+    """
+
     ip_address: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="ipAddress"),
         pydantic.Field(alias="ipAddress", description="Public IP address the rule is attached to."),
     ]
+    """
+    Public IP address the rule is attached to.
+    """
+
     state: str = pydantic.Field()
     """
     Current lifecycle state of the rule.
@@ -50,6 +66,10 @@ class FirewallRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="sourceCidrList"),
         pydantic.Field(alias="sourceCidrList", description="Source CIDR allowed to reach the rule target."),
     ]
+    """
+    Source CIDR allowed to reach the rule target.
+    """
+
     type: typing.Optional[str] = pydantic.Field(default=None)
     """
     Direction of traffic this rule applies to.
@@ -60,6 +80,9 @@ class FirewallRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the rule was created."),
     ] = None
+    """
+    When the rule was created.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

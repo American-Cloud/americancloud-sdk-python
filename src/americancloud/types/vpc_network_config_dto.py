@@ -14,6 +14,10 @@ class VpcNetworkConfigDto(UniversalBaseModel):
         FieldMetadata(alias="vpcId"),
         pydantic.Field(alias="vpcId", description="Identifier of the VPC the cluster will attach to."),
     ]
+    """
+    Identifier of the VPC the cluster will attach to.
+    """
+
     network_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="networkId"),
@@ -21,11 +25,18 @@ class VpcNetworkConfigDto(UniversalBaseModel):
             alias="networkId", description="Identifier of the network tier within the VPC the cluster will attach to."
         ),
     ]
+    """
+    Identifier of the network tier within the VPC the cluster will attach to.
+    """
+
     zone_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="zoneName"),
         pydantic.Field(alias="zoneName", description="Zone name override for the cluster."),
     ] = None
+    """
+    Zone name override for the cluster.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

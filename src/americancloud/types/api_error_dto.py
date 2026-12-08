@@ -15,6 +15,10 @@ class ApiErrorDto(UniversalBaseModel):
     status_code: typing_extensions.Annotated[
         float, FieldMetadata(alias="statusCode"), pydantic.Field(alias="statusCode", description="HTTP status code.")
     ]
+    """
+    HTTP status code.
+    """
+
     message: ApiErrorDtoMessage = pydantic.Field()
     """
     Human-readable error message. A single string for most errors, or an array of strings when the request failed multiple validation checks.

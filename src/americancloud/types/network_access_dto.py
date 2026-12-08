@@ -18,6 +18,10 @@ class NetworkAccessDto(UniversalBaseModel):
             description="Allow all outbound traffic from the VM, so it can reach the internet. Set to `false` to block all outbound traffic instead.",
         ),
     ]
+    """
+    Allow all outbound traffic from the VM, so it can reach the internet. Set to `false` to block all outbound traffic instead.
+    """
+
     inbound_ports: typing_extensions.Annotated[
         typing.Optional[typing.List[InboundPortDto]],
         FieldMetadata(alias="inboundPorts"),
@@ -26,6 +30,10 @@ class NetworkAccessDto(UniversalBaseModel):
             description="Inbound ports to open on the network's public IP. Omit or empty for no inbound. When provided, port forwarding and firewall rules are created on the source NAT IP.",
         ),
     ] = None
+    """
+    Inbound ports to open on the network's public IP. Omit or empty for no inbound. When provided, port forwarding and firewall rules are created on the source NAT IP.
+    """
+
     source_cidr: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="sourceCidr"),
@@ -34,6 +42,9 @@ class NetworkAccessDto(UniversalBaseModel):
             description="Source CIDR(s) allowed to reach the inbound ports. Comma-separated for multiple.",
         ),
     ] = None
+    """
+    Source CIDR(s) allowed to reach the inbound ports. Comma-separated for multiple.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

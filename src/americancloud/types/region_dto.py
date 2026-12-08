@@ -24,6 +24,9 @@ class RegionDto(UniversalBaseModel):
         FieldMetadata(alias="displayName"),
         pydantic.Field(alias="displayName", description="Human-readable display name for the region"),
     ]
+    """
+    Human-readable display name for the region
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

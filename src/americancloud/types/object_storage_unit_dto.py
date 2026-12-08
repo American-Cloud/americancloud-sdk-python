@@ -15,11 +15,19 @@ class ObjectStorageUnitDto(UniversalBaseModel):
         FieldMetadata(alias="storageUnitId"),
         pydantic.Field(alias="storageUnitId", description="Unique identifier for the storage unit."),
     ]
+    """
+    Unique identifier for the storage unit.
+    """
+
     created_at: typing_extensions.Annotated[
         dt.datetime,
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the storage unit was created."),
     ]
+    """
+    When the storage unit was created.
+    """
+
     max_buckets: typing_extensions.Annotated[
         typing.Optional[float],
         FieldMetadata(alias="maxBuckets"),
@@ -28,11 +36,19 @@ class ObjectStorageUnitDto(UniversalBaseModel):
             description="Maximum number of buckets the storage unit may hold. Null means no limit (unlimited).",
         ),
     ] = None
+    """
+    Maximum number of buckets the storage unit may hold. Null means no limit (unlimited).
+    """
+
     size_kb: typing_extensions.Annotated[
         typing.Optional[float],
         FieldMetadata(alias="sizeKb"),
         pydantic.Field(alias="sizeKb", description="Current usage of the storage unit, in kilobytes."),
     ] = None
+    """
+    Current usage of the storage unit, in kilobytes.
+    """
+
     limit_kb: typing_extensions.Annotated[
         typing.Optional[float],
         FieldMetadata(alias="limitKb"),
@@ -41,6 +57,9 @@ class ObjectStorageUnitDto(UniversalBaseModel):
             description="Total storage allowed on the storage unit, in kilobytes. Null means no limit (unlimited).",
         ),
     ] = None
+    """
+    Total storage allowed on the storage unit, in kilobytes. Null means no limit (unlimited).
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

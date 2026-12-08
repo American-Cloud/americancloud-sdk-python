@@ -24,6 +24,10 @@ class SnapshotResponseDto(UniversalBaseModel):
     size_gb: typing_extensions.Annotated[
         int, FieldMetadata(alias="sizeGb"), pydantic.Field(alias="sizeGb", description="Size of the snapshot in GB")
     ]
+    """
+    Size of the snapshot in GB
+    """
+
     status: str = pydantic.Field()
     """
     Current status of the snapshot
@@ -39,6 +43,10 @@ class SnapshotResponseDto(UniversalBaseModel):
         FieldMetadata(alias="volumeId"),
         pydantic.Field(alias="volumeId", description="ID of the volume the snapshot was created from, if any"),
     ]
+    """
+    ID of the volume the snapshot was created from, if any
+    """
+
     region: str = pydantic.Field()
     """
     Label of the region where the snapshot is located
@@ -49,11 +57,18 @@ class SnapshotResponseDto(UniversalBaseModel):
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the snapshot was created"),
     ]
+    """
+    When the snapshot was created
+    """
+
     vm_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="vmId"),
         pydantic.Field(alias="vmId", description="ID of the virtual machine the snapshot was created from, if any"),
     ] = None
+    """
+    ID of the virtual machine the snapshot was created from, if any
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

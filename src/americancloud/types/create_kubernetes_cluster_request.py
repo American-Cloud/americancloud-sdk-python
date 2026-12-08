@@ -26,11 +26,19 @@ class CreateKubernetesClusterRequest(UniversalBaseModel):
             alias="controlPackage", description="Package label for the control-plane nodes. Overrides package."
         ),
     ] = None
+    """
+    Package label for the control-plane nodes. Overrides package.
+    """
+
     worker_package: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="workerPackage"),
         pydantic.Field(alias="workerPackage", description="Package label for the worker nodes. Overrides package."),
     ] = None
+    """
+    Package label for the worker nodes. Overrides package.
+    """
+
     region: str = pydantic.Field()
     """
     Region where to deploy the cluster
@@ -46,11 +54,19 @@ class CreateKubernetesClusterRequest(UniversalBaseModel):
         FieldMetadata(alias="controlNodes"),
         pydantic.Field(alias="controlNodes", description="Number of control plane nodes: a whole number, 1 or more."),
     ]
+    """
+    Number of control plane nodes: a whole number, 1 or more.
+    """
+
     worker_nodes: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="workerNodes"),
         pydantic.Field(alias="workerNodes", description="Number of worker nodes: a whole number, 1 or more."),
     ]
+    """
+    Number of worker nodes: a whole number, 1 or more.
+    """
+
     description: typing.Optional[str] = pydantic.Field(default=None)
     """
     Description of the cluster
@@ -61,6 +77,10 @@ class CreateKubernetesClusterRequest(UniversalBaseModel):
         FieldMetadata(alias="networkId"),
         pydantic.Field(alias="networkId", description="Network ID to use for the cluster"),
     ] = None
+    """
+    Network ID to use for the cluster
+    """
+
     keypair: typing.Optional[str] = pydantic.Field(default=None)
     """
     SSH keypair name to use for cluster nodes

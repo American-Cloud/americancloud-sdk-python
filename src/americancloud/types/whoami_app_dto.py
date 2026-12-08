@@ -12,14 +12,25 @@ class WhoamiAppDto(UniversalBaseModel):
     client_id: typing_extensions.Annotated[
         str, FieldMetadata(alias="clientId"), pydantic.Field(alias="clientId", description="The client ID of the app.")
     ]
+    """
+    The client ID of the app.
+    """
+
     display_name: typing_extensions.Annotated[
         str, FieldMetadata(alias="displayName"), pydantic.Field(alias="displayName", description="The name of the app.")
     ]
+    """
+    The name of the app.
+    """
+
     origin_host: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="originHost"),
         pydantic.Field(alias="originHost", description="The web origin of the app, when the app registered itself."),
     ] = None
+    """
+    The web origin of the app, when the app registered itself.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

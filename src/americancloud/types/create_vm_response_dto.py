@@ -38,6 +38,10 @@ class CreateVmResponseDto(UniversalBaseModel):
             alias="vmPackage", description="Package label identifying the CPU/memory/disk preset this VM uses."
         ),
     ] = None
+    """
+    Package label identifying the CPU/memory/disk preset this VM uses.
+    """
+
     cpu: int = pydantic.Field()
     """
     Number of virtual CPUs allocated to the VM.
@@ -48,11 +52,19 @@ class CreateVmResponseDto(UniversalBaseModel):
         FieldMetadata(alias="memoryMb"),
         pydantic.Field(alias="memoryMb", description="Memory allocated to the VM, in megabytes."),
     ]
+    """
+    Memory allocated to the VM, in megabytes.
+    """
+
     root_disk_gb: typing_extensions.Annotated[
         int,
         FieldMetadata(alias="rootDiskGb"),
         pydantic.Field(alias="rootDiskGb", description="Root disk size, in gigabytes."),
     ]
+    """
+    Root disk size, in gigabytes.
+    """
+
     tags: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
     """
     Tags assigned to this VM for grouping and filtering.
@@ -63,6 +75,10 @@ class CreateVmResponseDto(UniversalBaseModel):
         FieldMetadata(alias="subscriptionPeriod"),
         pydantic.Field(alias="subscriptionPeriod", description="Billing cadence applied to this VM."),
     ]
+    """
+    Billing cadence applied to this VM.
+    """
+
     image: str = pydantic.Field()
     """
     Image label the VM was provisioned from. References /v1/compute/images.
@@ -73,11 +89,19 @@ class CreateVmResponseDto(UniversalBaseModel):
         FieldMetadata(alias="imageDisplayName"),
         pydantic.Field(alias="imageDisplayName", description="Friendly name of the source image."),
     ] = None
+    """
+    Friendly name of the source image.
+    """
+
     ip_address: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="ipAddress"),
         pydantic.Field(alias="ipAddress", description="Primary IP address assigned to the VM on its network."),
     ]
+    """
+    Primary IP address assigned to the VM on its network.
+    """
+
     network_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="networkName"),
@@ -86,6 +110,10 @@ class CreateVmResponseDto(UniversalBaseModel):
             description="Name of the network or VPC tier this VM is attached to. Null while the VM is still provisioning.",
         ),
     ] = None
+    """
+    Name of the network or VPC tier this VM is attached to. Null while the VM is still provisioning.
+    """
+
     network_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="networkId"),
@@ -94,6 +122,10 @@ class CreateVmResponseDto(UniversalBaseModel):
             description="Identifier of the network or VPC tier this VM is attached to. Null while the VM is still provisioning.",
         ),
     ] = None
+    """
+    Identifier of the network or VPC tier this VM is attached to. Null while the VM is still provisioning.
+    """
+
     root_volume_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="rootVolumeId"),
@@ -102,11 +134,19 @@ class CreateVmResponseDto(UniversalBaseModel):
             description="Identifier of the VM root volume. Null while the VM is still provisioning.",
         ),
     ] = None
+    """
+    Identifier of the VM root volume. Null while the VM is still provisioning.
+    """
+
     created_at: typing_extensions.Annotated[
         dt.datetime,
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the VM was first provisioned."),
     ]
+    """
+    When the VM was first provisioned.
+    """
+
     version_started_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="versionStartedAt"),
@@ -115,6 +155,10 @@ class CreateVmResponseDto(UniversalBaseModel):
             description="When the current billing version started (set when the VM is scaled or its disk is resized). Only present if the VM has been modified since creation.",
         ),
     ] = None
+    """
+    When the current billing version started (set when the VM is scaled or its disk is resized). Only present if the VM has been modified since creation.
+    """
+
     marketplace_app: typing_extensions.Annotated[
         typing.Optional[MarketplaceAppDto],
         FieldMetadata(alias="marketplaceApp"),
@@ -123,6 +167,10 @@ class CreateVmResponseDto(UniversalBaseModel):
             description="Source marketplace app, when the VM was deployed from one. Absent for OS-only deploys.",
         ),
     ] = None
+    """
+    Source marketplace app, when the VM was deployed from one. Absent for OS-only deploys.
+    """
+
     password_message: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="passwordMessage"),
@@ -131,6 +179,9 @@ class CreateVmResponseDto(UniversalBaseModel):
             description="Human-readable note explaining how the initial VM password will be delivered.",
         ),
     ]
+    """
+    Human-readable note explaining how the initial VM password will be delivered.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

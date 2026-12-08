@@ -8,6 +8,55 @@ See [`VERSIONING.md`](./VERSIONING.md) for how SDK versions relate to the API ve
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-08
+
+Tracks API 1.9.0 through 1.10.1. No method or type is removed or renamed.
+
+### Added
+
+- `vms.create_vms`, `vms.scale_vms`, `block_storage.create_block_storage` and
+  `public_ips.reserve_public_ips` raise `ConflictError` on a `409`, with a
+  typed `ApiErrorDto` body, in the sync client and the async client. The API
+  answers `409` with `code` `resource_limit_reached` when the request does not
+  fit the resource limit of your account. The same request gets the same
+  answer, so do not send it again. Contact support to raise the limit, or
+  remove resources that the account no longer uses. Match on `code`, not on
+  the message.
+- Request option `timeout`: the time limit of one call, in seconds.
+  `timeout_in_seconds` still works and has the same meaning.
+- Request option `retry_remote_protocol_errors` (see Changed).
+- The fields of the response types have docstrings.
+
+### Changed
+
+**Client behaviour.**
+
+- The client reads `AMERICANCLOUD_API_TOKEN` when you construct it. Before, it
+  read the variable when the module was imported, so it did not see a variable
+  that you set after the import.
+- The client no longer sends a request again after a server disconnect or an
+  incomplete response (`httpx.RemoteProtocolError`), because the server can
+  already have applied the request. To get the old behaviour for one call, set
+  `retry_remote_protocol_errors` to `True` in `request_options`.
+- With your own `httpx_client` and no `timeout`, the client uses the timeout
+  configuration of that `httpx_client`. Before, it used the read timeout of
+  that client for each phase of the request.
+
+**API answers that are different in these versions.** These need no SDK code
+change.
+
+- `vms.create_vms` and `kubernetes.create_cluster_kubernetes` answer `400`
+  with `code` `network_not_found` for a network that is not in your account or
+  is in a different region. Before, the answer was a `500`.
+- `public_ips.list_by_vpc_public_ips` and
+  `public_ips.list_by_isolated_network_public_ips` answer `404` for a VPC or a
+  network that does not exist in your account.
+- `egress_rules.create_egress_rules` and `egress_rules.update_egress_rules`
+  answer `409` with `code` `egress_rule_overlap` when the rule conflicts with
+  a different rule of the network.
+- `kubernetes.upgrade_cluster_kubernetes` answers `400` when the cluster is
+  not running, or when the version is not a valid upgrade.
+
 ## [1.8.0] - 2026-11-10
 
 Tracks API 1.8.0.
@@ -352,7 +401,8 @@ These fields keep their values and describe the worker nodes only:
   networks, ACLs, firewall, port-forwarding, load-balancer and egress rules),
   public IPs, DNS, managed databases, Kubernetes, object storage, and WordPress.
 
-[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-python/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-python/compare/v1.10.1...HEAD
+[1.10.1]: https://github.com/American-Cloud/americancloud-sdk-python/releases/tag/v1.10.1
 [1.8.0]: https://github.com/American-Cloud/americancloud-sdk-python/releases/tag/v1.8.0
 [1.7.2]: https://github.com/American-Cloud/americancloud-sdk-python/releases/tag/v1.7.2
 [1.7.0]: https://github.com/American-Cloud/americancloud-sdk-python/releases/tag/v1.7.0

@@ -20,11 +20,19 @@ class PortForwardingRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="privatePort"),
         pydantic.Field(alias="privatePort", description="Port on the VM that traffic is forwarded to."),
     ]
+    """
+    Port on the VM that traffic is forwarded to.
+    """
+
     public_port: typing_extensions.Annotated[
         int,
         FieldMetadata(alias="publicPort"),
         pydantic.Field(alias="publicPort", description="Port on the public IP that receives the inbound traffic."),
     ]
+    """
+    Port on the public IP that receives the inbound traffic.
+    """
+
     protocol: str = pydantic.Field()
     """
     Protocol the forwarding rule applies to. `TCP` or `UDP`.
@@ -35,21 +43,37 @@ class PortForwardingRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="vmId"),
         pydantic.Field(alias="vmId", description="Identifier of the VM the forwarded traffic is delivered to."),
     ]
+    """
+    Identifier of the VM the forwarded traffic is delivered to.
+    """
+
     vm_name: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="vmName"),
         pydantic.Field(alias="vmName", description="Name of the VM the forwarded traffic is delivered to."),
     ]
+    """
+    Name of the VM the forwarded traffic is delivered to.
+    """
+
     ip_address_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="ipAddressId"),
         pydantic.Field(alias="ipAddressId", description="Identifier of the public IP the rule is attached to."),
     ]
+    """
+    Identifier of the public IP the rule is attached to.
+    """
+
     ip_address: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="ipAddress"),
         pydantic.Field(alias="ipAddress", description="Public IP address the rule is attached to."),
     ]
+    """
+    Public IP address the rule is attached to.
+    """
+
     state: str = pydantic.Field()
     """
     Current lifecycle state of the rule.
@@ -60,6 +84,9 @@ class PortForwardingRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the rule was created."),
     ] = None
+    """
+    When the rule was created.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

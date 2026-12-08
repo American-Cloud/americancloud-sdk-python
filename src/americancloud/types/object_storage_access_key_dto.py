@@ -15,11 +15,19 @@ class ObjectStorageAccessKeyDto(UniversalBaseModel):
         FieldMetadata(alias="accessKey"),
         pydantic.Field(alias="accessKey", description="S3 access key identifier."),
     ]
+    """
+    S3 access key identifier.
+    """
+
     secret_key: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="secretKey"),
         pydantic.Field(alias="secretKey", description="S3 secret key paired with the access key."),
     ]
+    """
+    S3 secret key paired with the access key.
+    """
+
     label: typing.Optional[str] = pydantic.Field(default=None)
     """
     The label given to the access key when it was created. Null for a key created without a label, such as the first key of a storage unit.
@@ -32,6 +40,9 @@ class ObjectStorageAccessKeyDto(UniversalBaseModel):
             alias="createdAt", description="When the access key was created. Null when the creation time is not known."
         ),
     ] = None
+    """
+    When the access key was created. Null when the creation time is not known.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

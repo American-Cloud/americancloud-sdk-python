@@ -15,6 +15,10 @@ class CreateSnapshotDto(UniversalBaseModel):
         FieldMetadata(alias="volumeId"),
         pydantic.Field(alias="volumeId", description="ID of the volume to create a snapshot from"),
     ]
+    """
+    ID of the volume to create a snapshot from
+    """
+
     name: str = pydantic.Field()
     """
     Name for the new snapshot

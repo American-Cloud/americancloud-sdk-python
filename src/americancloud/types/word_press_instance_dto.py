@@ -31,6 +31,10 @@ class WordPressInstanceDto(UniversalBaseModel):
         FieldMetadata(alias="packageLabel"),
         pydantic.Field(alias="packageLabel", description="Label of the package currently applied to the instance."),
     ]
+    """
+    Label of the package currently applied to the instance.
+    """
+
     package_display_name: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="packageDisplayName"),
@@ -38,16 +42,28 @@ class WordPressInstanceDto(UniversalBaseModel):
             alias="packageDisplayName", description="Display name of the package currently applied to the instance."
         ),
     ]
+    """
+    Display name of the package currently applied to the instance.
+    """
+
     rate_monthly: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="rateMonthly"),
         pydantic.Field(alias="rateMonthly", description="Monthly billing rate for the current package, in US dollars."),
     ]
+    """
+    Monthly billing rate for the current package, in US dollars.
+    """
+
     created_at: typing_extensions.Annotated[
         dt.datetime,
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the WordPress instance was provisioned."),
     ]
+    """
+    When the WordPress instance was provisioned.
+    """
+
     deleted_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="deletedAt"),
@@ -55,6 +71,10 @@ class WordPressInstanceDto(UniversalBaseModel):
             alias="deletedAt", description="When the WordPress instance was deleted. Omitted if still active."
         ),
     ] = None
+    """
+    When the WordPress instance was deleted. Omitted if still active.
+    """
+
     ready: bool = pydantic.Field()
     """
     Whether the WordPress instance is fully provisioned and ready to use.
@@ -73,6 +93,9 @@ class WordPressInstanceDto(UniversalBaseModel):
             description="Why the instance could not be created. Present only when `status` is `failed`.",
         ),
     ] = None
+    """
+    Why the instance could not be created. Present only when `status` is `failed`.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

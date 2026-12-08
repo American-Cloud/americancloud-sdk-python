@@ -26,16 +26,28 @@ class EgressRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="startPort"),
         pydantic.Field(alias="startPort", description="Start of the port range the rule applies to."),
     ] = None
+    """
+    Start of the port range the rule applies to.
+    """
+
     end_port: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="endPort"),
         pydantic.Field(alias="endPort", description="End of the port range the rule applies to."),
     ] = None
+    """
+    End of the port range the rule applies to.
+    """
+
     network_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="networkId"),
         pydantic.Field(alias="networkId", description="Identifier of the network this rule belongs to."),
     ]
+    """
+    Identifier of the network this rule belongs to.
+    """
+
     state: str = pydantic.Field()
     """
     Current lifecycle state of the rule.
@@ -51,6 +63,10 @@ class EgressRuleResponseDto(UniversalBaseModel):
         FieldMetadata(alias="sourceCidrList"),
         pydantic.Field(alias="sourceCidrList", description="Source CIDR within the network's CIDR."),
     ]
+    """
+    Source CIDR within the network's CIDR.
+    """
+
     dest_cidr_list: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="destCidrList"),
@@ -59,11 +75,18 @@ class EgressRuleResponseDto(UniversalBaseModel):
             description="Destination CIDR this rule matches. Whether matching traffic is permitted or blocked depends on `action`.",
         ),
     ] = None
+    """
+    Destination CIDR this rule matches. Whether matching traffic is permitted or blocked depends on `action`.
+    """
+
     created_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the rule was created."),
     ] = None
+    """
+    When the rule was created.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

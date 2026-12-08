@@ -25,16 +25,27 @@ class WhoamiTokenDto(UniversalBaseModel):
         FieldMetadata(alias="tokenLast4"),
         pydantic.Field(alias="tokenLast4", description="The last four characters of the token."),
     ]
+    """
+    The last four characters of the token.
+    """
+
     expires_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="expiresAt"),
         pydantic.Field(alias="expiresAt", description="When the token expires. Omitted for a token with no expiry."),
     ] = None
+    """
+    When the token expires. Omitted for a token with no expiry.
+    """
+
     last_used_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="lastUsedAt"),
         pydantic.Field(alias="lastUsedAt", description="When the token was most recently used. Omitted if never used."),
     ] = None
+    """
+    When the token was most recently used. Omitted if never used.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

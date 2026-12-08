@@ -14,11 +14,18 @@ class IsolatedNetworkConfigDto(UniversalBaseModel):
         FieldMetadata(alias="networkId"),
         pydantic.Field(alias="networkId", description="Identifier of the isolated network the cluster will attach to."),
     ]
+    """
+    Identifier of the isolated network the cluster will attach to.
+    """
+
     zone_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="zoneName"),
         pydantic.Field(alias="zoneName", description="Zone name override for the cluster."),
     ] = None
+    """
+    Zone name override for the cluster.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

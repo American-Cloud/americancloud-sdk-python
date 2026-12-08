@@ -21,11 +21,18 @@ class KubernetesNodeTypeSpec(UniversalBaseModel):
             alias="cpuCores", description="Number of virtual CPU cores allocated to each node of this type."
         ),
     ]
+    """
+    Number of virtual CPU cores allocated to each node of this type.
+    """
+
     memory_mb: typing_extensions.Annotated[
         int,
         FieldMetadata(alias="memoryMb"),
         pydantic.Field(alias="memoryMb", description="Memory allocated to each node of this type, in megabytes."),
     ]
+    """
+    Memory allocated to each node of this type, in megabytes.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

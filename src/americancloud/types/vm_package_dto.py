@@ -27,29 +27,53 @@ class VmPackageDto(UniversalBaseModel):
     min_cpu: typing_extensions.Annotated[
         float, FieldMetadata(alias="minCpu"), pydantic.Field(alias="minCpu", description="Minimum number of CPUs")
     ]
+    """
+    Minimum number of CPUs
+    """
+
     max_cpu: typing_extensions.Annotated[
         float, FieldMetadata(alias="maxCpu"), pydantic.Field(alias="maxCpu", description="Maximum number of CPUs")
     ]
+    """
+    Maximum number of CPUs
+    """
+
     min_root_disk_gb: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="minRootDiskGb"),
         pydantic.Field(alias="minRootDiskGb", description="Minimum root disk size in GB"),
     ]
+    """
+    Minimum root disk size in GB
+    """
+
     max_root_disk_gb: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="maxRootDiskGb"),
         pydantic.Field(alias="maxRootDiskGb", description="Maximum root disk size in GB"),
     ]
+    """
+    Maximum root disk size in GB
+    """
+
     min_memory_mb: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="minMemoryMb"),
         pydantic.Field(alias="minMemoryMb", description="Minimum memory in MB"),
     ]
+    """
+    Minimum memory in MB
+    """
+
     max_memory_mb: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="maxMemoryMb"),
         pydantic.Field(alias="maxMemoryMb", description="Maximum memory in MB"),
     ]
+    """
+    Maximum memory in MB
+    """
+
     tier: str = pydantic.Field()
     """
     Performance tier
@@ -70,11 +94,18 @@ class VmPackageDto(UniversalBaseModel):
         FieldMetadata(alias="rootDiskGb"),
         pydantic.Field(alias="rootDiskGb", description="Root disk size in GB (deprecated, use minRootDiskGb instead)"),
     ]
+    """
+    Root disk size in GB (deprecated, use minRootDiskGb instead)
+    """
+
     memory_mb: typing_extensions.Annotated[
         int,
         FieldMetadata(alias="memoryMb"),
         pydantic.Field(alias="memoryMb", description="Memory in MB (deprecated, use minMemoryMb instead)"),
     ]
+    """
+    Memory in MB (deprecated, use minMemoryMb instead)
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -15,16 +15,28 @@ class WordPressPackageDto(UniversalBaseModel):
         FieldMetadata(alias="labelName"),
         pydantic.Field(alias="labelName", description="Package label used to identify the package when ordering."),
     ]
+    """
+    Package label used to identify the package when ordering.
+    """
+
     display_name: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="displayName"),
         pydantic.Field(alias="displayName", description="Friendly name of the package."),
     ]
+    """
+    Friendly name of the package.
+    """
+
     rate_monthly: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="rateMonthly"),
         pydantic.Field(alias="rateMonthly", description="Monthly billing rate for the package, in US dollars."),
     ]
+    """
+    Monthly billing rate for the package, in US dollars.
+    """
+
     metadata: WordPressPackageMetadataDto = pydantic.Field()
     """
     Resource limits and marketing metadata for the package.

@@ -14,11 +14,19 @@ class CreateClusterRestoreDto(UniversalBaseModel):
         FieldMetadata(alias="sourceClusterId"),
         pydantic.Field(alias="sourceClusterId", description="Identifier of the source cluster to restore from."),
     ]
+    """
+    Identifier of the source cluster to restore from.
+    """
+
     backup_name: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="backupName"),
         pydantic.Field(alias="backupName", description="Name of the backup to restore from on the source cluster."),
     ]
+    """
+    Name of the backup to restore from on the source cluster.
+    """
+
     restore_point_in_time: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="restorePointInTime"),
@@ -27,6 +35,9 @@ class CreateClusterRestoreDto(UniversalBaseModel):
             description="Point-in-time to restore to, in ISO 8601 format. Omit to restore to the backup timestamp.",
         ),
     ] = None
+    """
+    Point-in-time to restore to, in ISO 8601 format. Omit to restore to the backup timestamp.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

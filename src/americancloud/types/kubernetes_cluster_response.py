@@ -37,11 +37,19 @@ class KubernetesClusterResponse(UniversalBaseModel):
         FieldMetadata(alias="kubernetesVersion"),
         pydantic.Field(alias="kubernetesVersion", description="Kubernetes version the cluster is running."),
     ]
+    """
+    Kubernetes version the cluster is running.
+    """
+
     created_at: typing_extensions.Annotated[
         dt.datetime,
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="When the cluster was created."),
     ]
+    """
+    When the cluster was created.
+    """
+
     package: str = pydantic.Field()
     """
     Package label of the worker nodes (deprecated, use nodePool.control.package and nodePool.worker.package).
@@ -57,16 +65,28 @@ class KubernetesClusterResponse(UniversalBaseModel):
         FieldMetadata(alias="ipAddress"),
         pydantic.Field(alias="ipAddress", description="Public IP address attached to the cluster."),
     ] = None
+    """
+    Public IP address attached to the cluster.
+    """
+
     ip_address_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="ipAddressId"),
         pydantic.Field(alias="ipAddressId", description="Identifier of the public IP attached to the cluster."),
     ] = None
+    """
+    Identifier of the public IP attached to the cluster.
+    """
+
     node_pool: typing_extensions.Annotated[
         KubernetesNodePool,
         FieldMetadata(alias="nodePool"),
         pydantic.Field(alias="nodePool", description="Node-pool configuration for the cluster."),
     ]
+    """
+    Node-pool configuration for the cluster.
+    """
+
     deleted_at: typing_extensions.Annotated[
         typing.Optional[dt.datetime],
         FieldMetadata(alias="deletedAt"),
@@ -74,6 +94,10 @@ class KubernetesClusterResponse(UniversalBaseModel):
             alias="deletedAt", description="When the cluster was deleted. Omitted if the cluster still exists."
         ),
     ] = None
+    """
+    When the cluster was deleted. Omitted if the cluster still exists.
+    """
+
     nodes: typing.Optional[typing.List[KubernetesNodeResponse]] = pydantic.Field(default=None)
     """
     Cluster nodes. Only included when `details=true`.

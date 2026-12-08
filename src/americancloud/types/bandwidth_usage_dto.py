@@ -14,16 +14,28 @@ class BandwidthUsageDto(UniversalBaseModel):
         FieldMetadata(alias="usedBytes"),
         pydantic.Field(alias="usedBytes", description="Total bandwidth used so far this period, in bytes."),
     ]
+    """
+    Total bandwidth used so far this period, in bytes.
+    """
+
     limit_bytes: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="limitBytes"),
         pydantic.Field(alias="limitBytes", description="Total bandwidth allowed for the period, in bytes."),
     ]
+    """
+    Total bandwidth allowed for the period, in bytes.
+    """
+
     used_percentage: typing_extensions.Annotated[
         float,
         FieldMetadata(alias="usedPercentage"),
         pydantic.Field(alias="usedPercentage", description="Used bandwidth expressed as a percentage of the limit."),
     ]
+    """
+    Used bandwidth expressed as a percentage of the limit.
+    """
+
     month: float = pydantic.Field()
     """
     Calendar month the usage data covers (1-12).

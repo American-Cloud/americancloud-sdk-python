@@ -53,6 +53,10 @@ class VpcTierResponseDto(UniversalBaseModel):
             description="Identifier of the ACL applied to this tier. Absent when no custom ACL is attached.",
         ),
     ] = None
+    """
+    Identifier of the ACL applied to this tier. Absent when no custom ACL is attached.
+    """
+
     acl_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="aclName"),
@@ -60,6 +64,9 @@ class VpcTierResponseDto(UniversalBaseModel):
             alias="aclName", description="Name of the ACL applied to this tier. Absent when no custom ACL is attached."
         ),
     ] = None
+    """
+    Name of the ACL applied to this tier. Absent when no custom ACL is attached.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

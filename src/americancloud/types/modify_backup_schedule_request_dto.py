@@ -15,11 +15,19 @@ class ModifyBackupScheduleRequestDto(UniversalBaseModel):
         FieldMetadata(alias="scheduleName"),
         pydantic.Field(alias="scheduleName", description="Name of the schedule group being modified."),
     ]
+    """
+    Name of the schedule group being modified.
+    """
+
     backup_policy_name: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="backupPolicyName"),
         pydantic.Field(alias="backupPolicyName", description="Backup policy these schedules will be applied to."),
     ]
+    """
+    Backup policy these schedules will be applied to.
+    """
+
     schedules: typing.List[BackupScheduleItemDto] = pydantic.Field()
     """
     Schedule entries that make up the policy.
@@ -30,6 +38,9 @@ class ModifyBackupScheduleRequestDto(UniversalBaseModel):
         FieldMetadata(alias="pitrEnabled"),
         pydantic.Field(alias="pitrEnabled", description="Whether point-in-time recovery is enabled for the cluster."),
     ]
+    """
+    Whether point-in-time recovery is enabled for the cluster.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

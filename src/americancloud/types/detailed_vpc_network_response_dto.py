@@ -47,6 +47,10 @@ class DetailedVpcNetworkResponseDto(UniversalBaseModel):
         FieldMetadata(alias="createdAt"),
         pydantic.Field(alias="createdAt", description="VPC creation date"),
     ] = None
+    """
+    VPC creation date
+    """
+
     tiers: typing.List[VpcTierResponseDto] = pydantic.Field()
     """
     Network tiers in this VPC
@@ -57,6 +61,9 @@ class DetailedVpcNetworkResponseDto(UniversalBaseModel):
         FieldMetadata(alias="publicIps"),
         pydantic.Field(alias="publicIps", description="Public IP addresses associated with this VPC"),
     ]
+    """
+    Public IP addresses associated with this VPC
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
