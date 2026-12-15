@@ -10,6 +10,7 @@ from ..core.jsonable_encoder import encode_path_param
 from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
+from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_request_error import BadRequestError
 from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
@@ -20,8 +21,11 @@ from ..errors.unauthorized_error import UnauthorizedError
 from ..types.api_error_dto import ApiErrorDto
 from ..types.cost_estimate_response_dto import CostEstimateResponseDto
 from ..types.create_snapshot_dto_type import CreateSnapshotDtoType
+from ..types.create_vm_response_dto import CreateVmResponseDto
 from ..types.snapshot_operation_response_dto import SnapshotOperationResponseDto
 from ..types.snapshot_response_dto import SnapshotResponseDto
+from ..types.vm_specs_dto import VmSpecsDto
+from .types.create_snapshot_vm_dto_subscription_period import CreateSnapshotVmDtoSubscriptionPeriod
 from .types.list_snapshots_response import ListSnapshotsResponse
 from pydantic import ValidationError
 
@@ -699,6 +703,166 @@ class RawSnapshotsClient:
             )
         raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
+    def create_snapshot_vm(
+        self,
+        id: str,
+        *,
+        name: str,
+        vm_package: str,
+        vm_specs: VmSpecsDto,
+        subscription_period: CreateSnapshotVmDtoSubscriptionPeriod,
+        network: typing.Optional[str] = OMIT,
+        tags: typing.Optional[typing.Sequence[str]] = OMIT,
+        keypairs: typing.Optional[typing.Sequence[str]] = OMIT,
+        userdata: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[CreateVmResponseDto]:
+        """
+        Creates a new virtual machine from a root disk snapshot. The image and region are taken from the snapshot — do not pass them in the body. Returns at once with status creating; the VM becomes available a short time later.
+
+        Parameters
+        ----------
+        id : str
+            Snapshot ID
+
+        name : str
+            VM name. It must be 1 to 63 characters, start with a letter, end with a letter or a digit, and hold only letters, digits and hyphens.
+
+        vm_package : str
+            VM package label
+
+        vm_specs : VmSpecsDto
+            VM specifications. rootDiskGb must be at least the size of the snapshot it is created from.
+
+        subscription_period : CreateSnapshotVmDtoSubscriptionPeriod
+            Subscription period
+
+        network : typing.Optional[str]
+            UUID of a pre-existing network to attach the VM to, in the region of the snapshot. Omit to have an isolated network auto-created for the VM.
+
+        tags : typing.Optional[typing.Sequence[str]]
+            List of tags to add to the VM
+
+        keypairs : typing.Optional[typing.Sequence[str]]
+            Names of SSH key pairs to use (optional)
+
+        userdata : typing.Optional[str]
+            Base64-encoded cloud-init userdata script (optional)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CreateVmResponseDto]
+            VM creation from the snapshot has started
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"api/v1/storage/snapshots/{encode_path_param(id)}/create-vm",
+            method="POST",
+            json={
+                "name": name,
+                "vmPackage": vm_package,
+                "vmSpecs": convert_and_respect_annotation_metadata(
+                    object_=vm_specs, annotation=VmSpecsDto, direction="write"
+                ),
+                "network": network,
+                "subscriptionPeriod": subscription_period,
+                "tags": tags,
+                "keypairs": keypairs,
+                "userdata": userdata,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CreateVmResponseDto,
+                    parse_obj_as(
+                        type_=CreateVmResponseDto,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
 
 class AsyncRawSnapshotsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -1291,6 +1455,166 @@ class AsyncRawSnapshotsClient:
                     SnapshotOperationResponseDto,
                     parse_obj_as(
                         type_=SnapshotOperationResponseDto,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def create_snapshot_vm(
+        self,
+        id: str,
+        *,
+        name: str,
+        vm_package: str,
+        vm_specs: VmSpecsDto,
+        subscription_period: CreateSnapshotVmDtoSubscriptionPeriod,
+        network: typing.Optional[str] = OMIT,
+        tags: typing.Optional[typing.Sequence[str]] = OMIT,
+        keypairs: typing.Optional[typing.Sequence[str]] = OMIT,
+        userdata: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[CreateVmResponseDto]:
+        """
+        Creates a new virtual machine from a root disk snapshot. The image and region are taken from the snapshot — do not pass them in the body. Returns at once with status creating; the VM becomes available a short time later.
+
+        Parameters
+        ----------
+        id : str
+            Snapshot ID
+
+        name : str
+            VM name. It must be 1 to 63 characters, start with a letter, end with a letter or a digit, and hold only letters, digits and hyphens.
+
+        vm_package : str
+            VM package label
+
+        vm_specs : VmSpecsDto
+            VM specifications. rootDiskGb must be at least the size of the snapshot it is created from.
+
+        subscription_period : CreateSnapshotVmDtoSubscriptionPeriod
+            Subscription period
+
+        network : typing.Optional[str]
+            UUID of a pre-existing network to attach the VM to, in the region of the snapshot. Omit to have an isolated network auto-created for the VM.
+
+        tags : typing.Optional[typing.Sequence[str]]
+            List of tags to add to the VM
+
+        keypairs : typing.Optional[typing.Sequence[str]]
+            Names of SSH key pairs to use (optional)
+
+        userdata : typing.Optional[str]
+            Base64-encoded cloud-init userdata script (optional)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CreateVmResponseDto]
+            VM creation from the snapshot has started
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"api/v1/storage/snapshots/{encode_path_param(id)}/create-vm",
+            method="POST",
+            json={
+                "name": name,
+                "vmPackage": vm_package,
+                "vmSpecs": convert_and_respect_annotation_metadata(
+                    object_=vm_specs, annotation=VmSpecsDto, direction="write"
+                ),
+                "network": network,
+                "subscriptionPeriod": subscription_period,
+                "tags": tags,
+                "keypairs": keypairs,
+                "userdata": userdata,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CreateVmResponseDto,
+                    parse_obj_as(
+                        type_=CreateVmResponseDto,  # type: ignore
                         object_=_response.json(),
                     ),
                 )

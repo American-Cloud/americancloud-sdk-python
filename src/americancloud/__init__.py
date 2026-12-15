@@ -232,7 +232,7 @@ if typing.TYPE_CHECKING:
     from .port_forwarding import CreatePortForwardingRuleDtoProtocol, ListPortForwardingResponse
     from .public_ips import ListByIsolatedNetworkPublicIpsResponse, ListByVpcPublicIpsResponse, ListPublicIpsResponse
     from .regions import ListRegionsResponse
-    from .snapshots import ListSnapshotsResponse
+    from .snapshots import CreateSnapshotVmDtoSubscriptionPeriod, ListSnapshotsResponse
     from .ssh_keys import ListSshKeysResponse
     from .vm_packages import ListVmPackagesResponse
     from .vms import ListVmsResponse, PowerVmsRequestAction
@@ -292,6 +292,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateRecordDtoType": ".dns_records",
     "CreateSnapshotDto": ".types",
     "CreateSnapshotDtoType": ".types",
+    "CreateSnapshotVmDtoSubscriptionPeriod": ".snapshots",
     "CreateSshKeyResponseDto": ".types",
     "CreateVmDto": ".types",
     "CreateVmDtoSubscriptionPeriod": ".types",
@@ -546,6 +547,7 @@ __all__ = [
     "CreateRecordDtoType",
     "CreateSnapshotDto",
     "CreateSnapshotDtoType",
+    "CreateSnapshotVmDtoSubscriptionPeriod",
     "CreateSshKeyResponseDto",
     "CreateVmDto",
     "CreateVmDtoSubscriptionPeriod",

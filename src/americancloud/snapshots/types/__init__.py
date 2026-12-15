@@ -6,8 +6,12 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .create_snapshot_vm_dto_subscription_period import CreateSnapshotVmDtoSubscriptionPeriod
     from .list_snapshots_response import ListSnapshotsResponse
-_dynamic_imports: typing.Dict[str, str] = {"ListSnapshotsResponse": ".list_snapshots_response"}
+_dynamic_imports: typing.Dict[str, str] = {
+    "CreateSnapshotVmDtoSubscriptionPeriod": ".create_snapshot_vm_dto_subscription_period",
+    "ListSnapshotsResponse": ".list_snapshots_response",
+}
 
 
 def __getattr__(attr_name: str) -> typing.Any:
@@ -31,4 +35,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["ListSnapshotsResponse"]
+__all__ = ["CreateSnapshotVmDtoSubscriptionPeriod", "ListSnapshotsResponse"]

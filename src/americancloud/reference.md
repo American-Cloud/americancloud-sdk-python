@@ -12495,6 +12495,151 @@ client.snapshots.revert_snapshots(
 </dl>
 </details>
 
+<details><summary><code>client.snapshots.<a href="src/americancloud/snapshots/client.py">create_snapshot_vm</a>(...) -> CreateVmResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Creates a new virtual machine from a root disk snapshot. The image and region are taken from the snapshot — do not pass them in the body. Returns at once with status creating; the VM becomes available a short time later.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from americancloud import AmericancloudApi, VmSpecsDto
+from americancloud.environment import AmericancloudApiEnvironment
+
+client = AmericancloudApi(
+    token="<token>",
+    environment=AmericancloudApiEnvironment.PRODUCTION,
+)
+
+client.snapshots.create_snapshot_vm(
+    id="123e4567-e89b-12d3-a456-426614174000",
+    name="restored-vm",
+    vm_package="standard-custom",
+    vm_specs=VmSpecsDto(
+        vcpu=2,
+        memory_mb=2048,
+        root_disk_gb=50,
+    ),
+    subscription_period="hourly",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — Snapshot ID
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**name:** `str` — VM name. It must be 1 to 63 characters, start with a letter, end with a letter or a digit, and hold only letters, digits and hyphens.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**vm_package:** `str` — VM package label
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**vm_specs:** `VmSpecsDto` — VM specifications. rootDiskGb must be at least the size of the snapshot it is created from.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**subscription_period:** `CreateSnapshotVmDtoSubscriptionPeriod` — Subscription period
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**network:** `typing.Optional[str]` — UUID of a pre-existing network to attach the VM to, in the region of the snapshot. Omit to have an isolated network auto-created for the VM.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tags:** `typing.Optional[typing.List[str]]` — List of tags to add to the VM
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**keypairs:** `typing.Optional[typing.List[str]]` — Names of SSH key pairs to use (optional)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**userdata:** `typing.Optional[str]` — Base64-encoded cloud-init userdata script (optional)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## whoami
 <details><summary><code>client.whoami.<a href="src/americancloud/whoami/client.py">get_whoami</a>() -> WhoamiDto</code></summary>
 <dl>

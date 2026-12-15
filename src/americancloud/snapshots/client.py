@@ -6,9 +6,12 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.cost_estimate_response_dto import CostEstimateResponseDto
 from ..types.create_snapshot_dto_type import CreateSnapshotDtoType
+from ..types.create_vm_response_dto import CreateVmResponseDto
 from ..types.snapshot_operation_response_dto import SnapshotOperationResponseDto
 from ..types.snapshot_response_dto import SnapshotResponseDto
+from ..types.vm_specs_dto import VmSpecsDto
 from .raw_client import AsyncRawSnapshotsClient, RawSnapshotsClient
+from .types.create_snapshot_vm_dto_subscription_period import CreateSnapshotVmDtoSubscriptionPeriod
 from .types.list_snapshots_response import ListSnapshotsResponse
 
 # this is used as the default value for optional parameters
@@ -259,6 +262,93 @@ class SnapshotsClient:
         )
         """
         _response = self._raw_client.revert_snapshots(id, request_options=request_options)
+        return _response.data
+
+    def create_snapshot_vm(
+        self,
+        id: str,
+        *,
+        name: str,
+        vm_package: str,
+        vm_specs: VmSpecsDto,
+        subscription_period: CreateSnapshotVmDtoSubscriptionPeriod,
+        network: typing.Optional[str] = OMIT,
+        tags: typing.Optional[typing.Sequence[str]] = OMIT,
+        keypairs: typing.Optional[typing.Sequence[str]] = OMIT,
+        userdata: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateVmResponseDto:
+        """
+        Creates a new virtual machine from a root disk snapshot. The image and region are taken from the snapshot — do not pass them in the body. Returns at once with status creating; the VM becomes available a short time later.
+
+        Parameters
+        ----------
+        id : str
+            Snapshot ID
+
+        name : str
+            VM name. It must be 1 to 63 characters, start with a letter, end with a letter or a digit, and hold only letters, digits and hyphens.
+
+        vm_package : str
+            VM package label
+
+        vm_specs : VmSpecsDto
+            VM specifications. rootDiskGb must be at least the size of the snapshot it is created from.
+
+        subscription_period : CreateSnapshotVmDtoSubscriptionPeriod
+            Subscription period
+
+        network : typing.Optional[str]
+            UUID of a pre-existing network to attach the VM to, in the region of the snapshot. Omit to have an isolated network auto-created for the VM.
+
+        tags : typing.Optional[typing.Sequence[str]]
+            List of tags to add to the VM
+
+        keypairs : typing.Optional[typing.Sequence[str]]
+            Names of SSH key pairs to use (optional)
+
+        userdata : typing.Optional[str]
+            Base64-encoded cloud-init userdata script (optional)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateVmResponseDto
+            VM creation from the snapshot has started
+
+        Examples
+        --------
+        from americancloud import AmericancloudApi, VmSpecsDto
+
+        client = AmericancloudApi(
+            token="YOUR_TOKEN",
+        )
+        client.snapshots.create_snapshot_vm(
+            id="123e4567-e89b-12d3-a456-426614174000",
+            name="restored-vm",
+            vm_package="standard-custom",
+            vm_specs=VmSpecsDto(
+                vcpu=2.0,
+                memory_mb=2048,
+                root_disk_gb=50,
+            ),
+            subscription_period="hourly",
+        )
+        """
+        _response = self._raw_client.create_snapshot_vm(
+            id,
+            name=name,
+            vm_package=vm_package,
+            vm_specs=vm_specs,
+            subscription_period=subscription_period,
+            network=network,
+            tags=tags,
+            keypairs=keypairs,
+            userdata=userdata,
+            request_options=request_options,
+        )
         return _response.data
 
 
@@ -558,4 +648,99 @@ class AsyncSnapshotsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.revert_snapshots(id, request_options=request_options)
+        return _response.data
+
+    async def create_snapshot_vm(
+        self,
+        id: str,
+        *,
+        name: str,
+        vm_package: str,
+        vm_specs: VmSpecsDto,
+        subscription_period: CreateSnapshotVmDtoSubscriptionPeriod,
+        network: typing.Optional[str] = OMIT,
+        tags: typing.Optional[typing.Sequence[str]] = OMIT,
+        keypairs: typing.Optional[typing.Sequence[str]] = OMIT,
+        userdata: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateVmResponseDto:
+        """
+        Creates a new virtual machine from a root disk snapshot. The image and region are taken from the snapshot — do not pass them in the body. Returns at once with status creating; the VM becomes available a short time later.
+
+        Parameters
+        ----------
+        id : str
+            Snapshot ID
+
+        name : str
+            VM name. It must be 1 to 63 characters, start with a letter, end with a letter or a digit, and hold only letters, digits and hyphens.
+
+        vm_package : str
+            VM package label
+
+        vm_specs : VmSpecsDto
+            VM specifications. rootDiskGb must be at least the size of the snapshot it is created from.
+
+        subscription_period : CreateSnapshotVmDtoSubscriptionPeriod
+            Subscription period
+
+        network : typing.Optional[str]
+            UUID of a pre-existing network to attach the VM to, in the region of the snapshot. Omit to have an isolated network auto-created for the VM.
+
+        tags : typing.Optional[typing.Sequence[str]]
+            List of tags to add to the VM
+
+        keypairs : typing.Optional[typing.Sequence[str]]
+            Names of SSH key pairs to use (optional)
+
+        userdata : typing.Optional[str]
+            Base64-encoded cloud-init userdata script (optional)
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateVmResponseDto
+            VM creation from the snapshot has started
+
+        Examples
+        --------
+        import asyncio
+
+        from americancloud import AsyncAmericancloudApi, VmSpecsDto
+
+        client = AsyncAmericancloudApi(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.snapshots.create_snapshot_vm(
+                id="123e4567-e89b-12d3-a456-426614174000",
+                name="restored-vm",
+                vm_package="standard-custom",
+                vm_specs=VmSpecsDto(
+                    vcpu=2.0,
+                    memory_mb=2048,
+                    root_disk_gb=50,
+                ),
+                subscription_period="hourly",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_snapshot_vm(
+            id,
+            name=name,
+            vm_package=vm_package,
+            vm_specs=vm_specs,
+            subscription_period=subscription_period,
+            network=network,
+            tags=tags,
+            keypairs=keypairs,
+            userdata=userdata,
+            request_options=request_options,
+        )
         return _response.data
