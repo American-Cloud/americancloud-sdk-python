@@ -594,10 +594,10 @@ class RawKubernetesClient:
             Package label to use for every node in the cluster. Use controlPackage or workerPackage to give one node type a different package. Required unless you send both controlPackage and workerPackage. Leave it out when you send both.
 
         control_package : typing.Optional[str]
-            Package label for the control-plane nodes. Overrides package.
+            Package label for the control-plane nodes. Overrides package. Use a package of the same tier as the other node type.
 
         worker_package : typing.Optional[str]
-            Package label for the worker nodes. Overrides package.
+            Package label for the worker nodes. Overrides package. Use a package of the same tier as the other node type.
 
         description : typing.Optional[str]
             Description of the cluster
@@ -749,10 +749,10 @@ class RawKubernetesClient:
             Package label to use for every node in the cluster. Use controlPackage or workerPackage to give one node type a different package. Required unless you send both controlPackage and workerPackage. Leave it out when you send both.
 
         control_package : typing.Optional[str]
-            Package label for the control-plane nodes. Overrides package.
+            Package label for the control-plane nodes. Overrides package. Use a package of the same tier as the other node type.
 
         worker_package : typing.Optional[str]
-            Package label for the worker nodes. Overrides package.
+            Package label for the worker nodes. Overrides package. Use a package of the same tier as the other node type.
 
         description : typing.Optional[str]
             Description of the cluster
@@ -1868,10 +1868,10 @@ class AsyncRawKubernetesClient:
             Package label to use for every node in the cluster. Use controlPackage or workerPackage to give one node type a different package. Required unless you send both controlPackage and workerPackage. Leave it out when you send both.
 
         control_package : typing.Optional[str]
-            Package label for the control-plane nodes. Overrides package.
+            Package label for the control-plane nodes. Overrides package. Use a package of the same tier as the other node type.
 
         worker_package : typing.Optional[str]
-            Package label for the worker nodes. Overrides package.
+            Package label for the worker nodes. Overrides package. Use a package of the same tier as the other node type.
 
         description : typing.Optional[str]
             Description of the cluster
@@ -2023,10 +2023,10 @@ class AsyncRawKubernetesClient:
             Package label to use for every node in the cluster. Use controlPackage or workerPackage to give one node type a different package. Required unless you send both controlPackage and workerPackage. Leave it out when you send both.
 
         control_package : typing.Optional[str]
-            Package label for the control-plane nodes. Overrides package.
+            Package label for the control-plane nodes. Overrides package. Use a package of the same tier as the other node type.
 
         worker_package : typing.Optional[str]
-            Package label for the worker nodes. Overrides package.
+            Package label for the worker nodes. Overrides package. Use a package of the same tier as the other node type.
 
         description : typing.Optional[str]
             Description of the cluster

@@ -895,7 +895,7 @@ class RawPublicIpsClient:
         self, id: str, *, virtual_machine_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[None]:
         """
-        Enables static NAT for the specified public IP by associating it with a virtual machine
+        Enables static NAT for the specified public IP by associating it with a virtual machine. A public IP of a VPC takes the VPC tier of that virtual machine.
 
         Parameters
         ----------
@@ -962,6 +962,17 @@ class RawPublicIpsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ApiErrorDto,
@@ -1949,7 +1960,7 @@ class AsyncRawPublicIpsClient:
         self, id: str, *, virtual_machine_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[None]:
         """
-        Enables static NAT for the specified public IP by associating it with a virtual machine
+        Enables static NAT for the specified public IP by associating it with a virtual machine. A public IP of a VPC takes the VPC tier of that virtual machine.
 
         Parameters
         ----------
@@ -2016,6 +2027,17 @@ class AsyncRawPublicIpsClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ApiErrorDto,

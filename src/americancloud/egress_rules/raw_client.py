@@ -11,6 +11,7 @@ from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..errors.bad_request_error import BadRequestError
+from ..errors.conflict_error import ConflictError
 from ..errors.forbidden_error import ForbiddenError
 from ..errors.internal_server_error import InternalServerError
 from ..errors.not_found_error import NotFoundError
@@ -148,6 +149,8 @@ class RawEgressRulesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[EgressRuleResponseDto]:
         """
+        Adds an egress rule to an isolated network. The rule does the opposite of the default egress policy of the network, which `defaultEgressPolicy` of `GET /networks/isolated/{id}` shows. On an `allow` network, all outbound traffic is permitted and the rule blocks the traffic that it matches; on a `deny` network, all outbound traffic is blocked and the rule permits the traffic that it matches. `action` in the answer shows what the rule does, and is omitted when it is not known.
+
         Parameters
         ----------
         protocol : str
@@ -238,6 +241,17 @@ class RawEgressRulesClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ApiErrorDto,
@@ -485,6 +499,8 @@ class RawEgressRulesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[EgressRuleResponseDto]:
         """
+        Replaces the egress rule with a new rule. A value that the request does not send keeps its present value. The answer holds the new rule, which has a new `id`, and the old `id` no longer exists: use the new `id` in later calls. If the update fails, read the egress rules of the network to see the result, because the rule can have a new `id` also then.
+
         Parameters
         ----------
         id : str
@@ -570,6 +586,17 @@ class RawEgressRulesClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ApiErrorDto,
@@ -811,6 +838,8 @@ class AsyncRawEgressRulesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[EgressRuleResponseDto]:
         """
+        Adds an egress rule to an isolated network. The rule does the opposite of the default egress policy of the network, which `defaultEgressPolicy` of `GET /networks/isolated/{id}` shows. On an `allow` network, all outbound traffic is permitted and the rule blocks the traffic that it matches; on a `deny` network, all outbound traffic is blocked and the rule permits the traffic that it matches. `action` in the answer shows what the rule does, and is omitted when it is not known.
+
         Parameters
         ----------
         protocol : str
@@ -901,6 +930,17 @@ class AsyncRawEgressRulesClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ApiErrorDto,
@@ -1148,6 +1188,8 @@ class AsyncRawEgressRulesClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[EgressRuleResponseDto]:
         """
+        Replaces the egress rule with a new rule. A value that the request does not send keeps its present value. The answer holds the new rule, which has a new `id`, and the old `id` no longer exists: use the new `id` in later calls. If the update fails, read the egress rules of the network to see the result, because the rule can have a new `id` also then.
+
         Parameters
         ----------
         id : str
@@ -1233,6 +1275,17 @@ class AsyncRawEgressRulesClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ApiErrorDto,

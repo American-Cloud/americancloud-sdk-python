@@ -103,7 +103,7 @@ class FirewallRulesClient:
             End of the port range (1-65535). Must be greater than or equal to `startPort`.
 
         type : typing.Optional[CreateFirewallRuleDtoType]
-            Direction of traffic this rule applies to.
+            Deprecated. This route always makes an inbound rule, so send `Ingress` or omit the field. `Egress` answers `400`. For an outbound rule, use `POST /networks/firewall/egress`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -263,7 +263,7 @@ class AsyncFirewallRulesClient:
             End of the port range (1-65535). Must be greater than or equal to `startPort`.
 
         type : typing.Optional[CreateFirewallRuleDtoType]
-            Direction of traffic this rule applies to.
+            Deprecated. This route always makes an inbound rule, so send `Ingress` or omit the field. `Egress` answers `400`. For an outbound rule, use `POST /networks/firewall/egress`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.

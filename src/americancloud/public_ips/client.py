@@ -329,7 +329,7 @@ class PublicIpsClient:
         self, id: str, *, virtual_machine_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> None:
         """
-        Enables static NAT for the specified public IP by associating it with a virtual machine
+        Enables static NAT for the specified public IP by associating it with a virtual machine. A public IP of a VPC takes the VPC tier of that virtual machine.
 
         Parameters
         ----------
@@ -776,7 +776,7 @@ class AsyncPublicIpsClient:
         self, id: str, *, virtual_machine_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> None:
         """
-        Enables static NAT for the specified public IP by associating it with a virtual machine
+        Enables static NAT for the specified public IP by associating it with a virtual machine. A public IP of a VPC takes the VPC tier of that virtual machine.
 
         Parameters
         ----------

@@ -170,7 +170,7 @@ class RawDnsRecordsClient:
             Record value (IP address, hostname, text, etc.)
 
         ttl : typing.Optional[float]
-            Time to live in seconds (60–86400)
+            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
 
         priority : typing.Optional[int]
             Priority (required for MX and SRV records)
@@ -297,6 +297,8 @@ class RawDnsRecordsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[RecordResponseDto]:
         """
+        Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+
         Parameters
         ----------
         zone_id : str
@@ -318,7 +320,7 @@ class RawDnsRecordsClient:
             Record value (IP address, hostname, text, etc.)
 
         ttl : typing.Optional[float]
-            Time to live in seconds (60–86400)
+            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
 
         priority : typing.Optional[int]
             Priority (required for MX and SRV records)
@@ -684,7 +686,7 @@ class AsyncRawDnsRecordsClient:
             Record value (IP address, hostname, text, etc.)
 
         ttl : typing.Optional[float]
-            Time to live in seconds (60–86400)
+            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
 
         priority : typing.Optional[int]
             Priority (required for MX and SRV records)
@@ -811,6 +813,8 @@ class AsyncRawDnsRecordsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[RecordResponseDto]:
         """
+        Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+
         Parameters
         ----------
         zone_id : str
@@ -832,7 +836,7 @@ class AsyncRawDnsRecordsClient:
             Record value (IP address, hostname, text, etc.)
 
         ttl : typing.Optional[float]
-            Time to live in seconds (60–86400)
+            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
 
         priority : typing.Optional[int]
             Priority (required for MX and SRV records)

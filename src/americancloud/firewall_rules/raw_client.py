@@ -172,7 +172,7 @@ class RawFirewallRulesClient:
             End of the port range (1-65535). Must be greater than or equal to `startPort`.
 
         type : typing.Optional[CreateFirewallRuleDtoType]
-            Direction of traffic this rule applies to.
+            Deprecated. This route always makes an inbound rule, so send `Ingress` or omit the field. `Egress` answers `400`. For an outbound rule, use `POST /networks/firewall/egress`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -243,6 +243,17 @@ class RawFirewallRulesClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ApiErrorDto,
@@ -517,7 +528,7 @@ class AsyncRawFirewallRulesClient:
             End of the port range (1-65535). Must be greater than or equal to `startPort`.
 
         type : typing.Optional[CreateFirewallRuleDtoType]
-            Direction of traffic this rule applies to.
+            Deprecated. This route always makes an inbound rule, so send `Ingress` or omit the field. `Egress` answers `400`. For an outbound rule, use `POST /networks/firewall/egress`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -588,6 +599,17 @@ class AsyncRawFirewallRulesClient:
                 )
             if _response.status_code == 404:
                 raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        ApiErrorDto,
+                        parse_obj_as(
+                            type_=ApiErrorDto,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 409:
+                raise ConflictError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         ApiErrorDto,

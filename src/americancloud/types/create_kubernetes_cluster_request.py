@@ -23,20 +23,24 @@ class CreateKubernetesClusterRequest(UniversalBaseModel):
         typing.Optional[str],
         FieldMetadata(alias="controlPackage"),
         pydantic.Field(
-            alias="controlPackage", description="Package label for the control-plane nodes. Overrides package."
+            alias="controlPackage",
+            description="Package label for the control-plane nodes. Overrides package. Use a package of the same tier as the other node type.",
         ),
     ] = None
     """
-    Package label for the control-plane nodes. Overrides package.
+    Package label for the control-plane nodes. Overrides package. Use a package of the same tier as the other node type.
     """
 
     worker_package: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="workerPackage"),
-        pydantic.Field(alias="workerPackage", description="Package label for the worker nodes. Overrides package."),
+        pydantic.Field(
+            alias="workerPackage",
+            description="Package label for the worker nodes. Overrides package. Use a package of the same tier as the other node type.",
+        ),
     ] = None
     """
-    Package label for the worker nodes. Overrides package.
+    Package label for the worker nodes. Overrides package. Use a package of the same tier as the other node type.
     """
 
     region: str = pydantic.Field()

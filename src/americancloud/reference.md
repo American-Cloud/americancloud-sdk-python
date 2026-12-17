@@ -874,7 +874,7 @@ client.vms.create_console_vms(
 <dl>
 <dd>
 
-Updates the hostname of a virtual machine. The VM must be stopped and started for the change to take effect.
+Updates the hostname of a virtual machine. The new value also becomes the `name` of the VM in `GET /compute/vms/{id}` and `GET /compute/vms`, after a short time. The operating system of the VM uses the new hostname only after the VM is stopped and started, and `message` in the answer repeats this.
 </dd>
 </dl>
 </dd>
@@ -3498,7 +3498,7 @@ client.public_ips.change_source_nat_ip_public_ips(
 <dl>
 <dd>
 
-Enables static NAT for the specified public IP by associating it with a virtual machine
+Enables static NAT for the specified public IP by associating it with a virtual machine. A public IP of a VPC takes the VPC tier of that virtual machine.
 </dd>
 </dl>
 </dd>
@@ -3798,7 +3798,7 @@ client.firewall_rules.create_firewall_rules(
 <dl>
 <dd>
 
-**type:** `typing.Optional[CreateFirewallRuleDtoType]` — Direction of traffic this rule applies to.
+**type:** `typing.Optional[CreateFirewallRuleDtoType]` — Deprecated. This route always makes an inbound rule, so send `Ingress` or omit the field. `Egress` answers `400`. For an outbound rule, use `POST /networks/firewall/egress`.
     
 </dd>
 </dl>
@@ -4044,7 +4044,7 @@ client.port_forwarding.create_port_forwarding(
 <dl>
 <dd>
 
-**tier_id:** `typing.Optional[str]` — For a public IP reserved in a VPC, the VPC tier the rule applies to. A VPC IP is not bound to any single tier, so the rule must target one. You only need to set this when the VM has interfaces in more than one tier of the VPC — otherwise the tier is determined automatically from the VM. Ignored for IPs reserved in an isolated network.
+**tier_id:** `typing.Optional[str]` — For a public IP reserved in a VPC, the VPC tier the rule applies to. A VPC IP has no tier until its first rule, and the first rule sets its tier. Every later rule on that IP uses the same tier, and `associatedNetworkId` of the public IP shows it. When the IP has a tier, `tierId` must be that tier, or the request fails with a 400. The VM must have an interface on the tier of the rule. You only need to set this when the VM has interfaces in more than one tier of the VPC — otherwise the tier is determined automatically from the VM. Ignored for IPs reserved in an isolated network.
     
 </dd>
 </dl>
@@ -4783,6 +4783,20 @@ client.egress_rules.list_egress_rules()
 <dl>
 <dd>
 
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Adds an egress rule to an isolated network. The rule does the opposite of the default egress policy of the network, which `defaultEgressPolicy` of `GET /networks/isolated/{id}` shows. On an `allow` network, all outbound traffic is permitted and the rule blocks the traffic that it matches; on a `deny` network, all outbound traffic is blocked and the rule permits the traffic that it matches. `action` in the answer shows what the rule does, and is omitted when it is not known.
+</dd>
+</dl>
+</dd>
+</dl>
+
 #### 🔌 Usage
 
 <dl>
@@ -5015,6 +5029,20 @@ client.egress_rules.get_egress_rules(
 <details><summary><code>client.egress_rules.<a href="src/americancloud/egress_rules/client.py">update_egress_rules</a>(...) -> EgressRuleResponseDto</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Replaces the egress rule with a new rule. A value that the request does not send keeps its present value. The answer holds the new rule, which has a new `id`, and the old `id` no longer exists: use the new `id` in later calls. If the update fails, read the egress rules of the network to see the result, because the rule can have a new `id` also then.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -9030,7 +9058,7 @@ client.dns_records.create_dns_records(
 <dl>
 <dd>
 
-**ttl:** `typing.Optional[float]` — Time to live in seconds (60–86400)
+**ttl:** `typing.Optional[float]` — Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
     
 </dd>
 </dl>
@@ -9077,6 +9105,20 @@ client.dns_records.create_dns_records(
 <details><summary><code>client.dns_records.<a href="src/americancloud/dns_records/client.py">update_dns_records</a>(...) -> RecordResponseDto</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -9166,7 +9208,7 @@ client.dns_records.update_dns_records(
 <dl>
 <dd>
 
-**ttl:** `typing.Optional[float]` — Time to live in seconds (60–86400)
+**ttl:** `typing.Optional[float]` — Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
     
 </dd>
 </dl>
