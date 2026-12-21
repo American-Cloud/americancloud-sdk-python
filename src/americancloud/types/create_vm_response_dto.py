@@ -42,6 +42,18 @@ class CreateVmResponseDto(UniversalBaseModel):
     Package label identifying the CPU/memory/disk preset this VM uses.
     """
 
+    legacy_plan: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="legacyPlan"),
+        pydantic.Field(
+            alias="legacyPlan",
+            description="True when the VM runs on an older fixed-size plan. Such a VM cannot be resized until it moves to a current plan. Move it in the console, or contact support.",
+        ),
+    ]
+    """
+    True when the VM runs on an older fixed-size plan. Such a VM cannot be resized until it moves to a current plan. Move it in the console, or contact support.
+    """
+
     cpu: int = pydantic.Field()
     """
     Number of virtual CPUs allocated to the VM.

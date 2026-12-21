@@ -61,6 +61,18 @@ class ObjectStorageUnitDto(UniversalBaseModel):
     Total storage allowed on the storage unit, in kilobytes. Null means no limit (unlimited).
     """
 
+    usage_alert_gb: typing_extensions.Annotated[
+        typing.Optional[float],
+        FieldMetadata(alias="usageAlertGb"),
+        pydantic.Field(
+            alias="usageAlertGb",
+            description="Usage level of the storage unit, in gigabytes, at which one email alert is sent. Null means no alert is set. The alert does not limit storage.",
+        ),
+    ] = None
+    """
+    Usage level of the storage unit, in gigabytes, at which one email alert is sent. Null means no alert is set. The alert does not limit storage.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

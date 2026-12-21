@@ -11008,6 +11008,88 @@ client.object_storage.set_user_quota_object_storage(
 </dl>
 </details>
 
+<details><summary><code>client.object_storage.<a href="src/americancloud/object_storage/client.py">set_usage_alert_object_storage</a>(...) -> ObjectStorageSuccessResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sets the usage level, in gigabytes, at which one email alert is sent for the storage unit. Send null to remove the alert. The alert does not limit storage. To limit storage, set a quota.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from americancloud import AmericancloudApi
+from americancloud.environment import AmericancloudApiEnvironment
+
+client = AmericancloudApi(
+    token="<token>",
+    environment=AmericancloudApiEnvironment.PRODUCTION,
+)
+
+client.object_storage.set_usage_alert_object_storage(
+    storage_unit_id="tenant$user",
+    threshold_gb=200,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**storage_unit_id:** `str` — Storage unit ID (UID)
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**threshold_gb:** `typing.Optional[float]` — Usage level of the storage unit, in gigabytes, at which one email alert is sent. A whole number from 1 to 1,000,000. Send null to remove the alert. The alert does not limit storage.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 <details><summary><code>client.object_storage.<a href="src/americancloud/object_storage/client.py">delete_unit_object_storage</a>(...) -> ObjectStorageSuccessResponseDto</code></summary>
 <dl>
 <dd>

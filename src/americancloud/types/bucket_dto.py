@@ -50,10 +50,13 @@ class BucketDto(UniversalBaseModel):
     s3path: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="s3Path"),
-        pydantic.Field(alias="s3Path", description="S3-compatible path to the bucket."),
+        pydantic.Field(
+            alias="s3Path",
+            description="URL of the bucket on the object storage endpoint, in the form `https://<endpoint>/<tenant>:<bucket>`. A public object in the bucket opens at this URL followed by `/<key>`.",
+        ),
     ]
     """
-    S3-compatible path to the bucket.
+    URL of the bucket on the object storage endpoint, in the form `https://<endpoint>/<tenant>:<bucket>`. A public object in the bucket opens at this URL followed by `/<key>`.
     """
 
     if IS_PYDANTIC_V2:

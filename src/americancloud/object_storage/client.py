@@ -427,6 +427,49 @@ class ObjectStorageClient:
         )
         return _response.data
 
+    def set_usage_alert_object_storage(
+        self,
+        storage_unit_id: str,
+        *,
+        threshold_gb: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ObjectStorageSuccessResponseDto:
+        """
+        Sets the usage level, in gigabytes, at which one email alert is sent for the storage unit. Send null to remove the alert. The alert does not limit storage. To limit storage, set a quota.
+
+        Parameters
+        ----------
+        storage_unit_id : str
+            Storage unit ID (UID)
+
+        threshold_gb : typing.Optional[float]
+            Usage level of the storage unit, in gigabytes, at which one email alert is sent. A whole number from 1 to 1,000,000. Send null to remove the alert. The alert does not limit storage.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ObjectStorageSuccessResponseDto
+            Usage alert set successfully
+
+        Examples
+        --------
+        from americancloud import AmericancloudApi
+
+        client = AmericancloudApi(
+            token="YOUR_TOKEN",
+        )
+        client.object_storage.set_usage_alert_object_storage(
+            storage_unit_id="tenant$user",
+            threshold_gb=200.0,
+        )
+        """
+        _response = self._raw_client.set_usage_alert_object_storage(
+            storage_unit_id, threshold_gb=threshold_gb, request_options=request_options
+        )
+        return _response.data
+
     def delete_unit_object_storage(
         self, storage_unit_id: str, *, request_options: typing.Optional[RequestOptions] = None
     ) -> ObjectStorageSuccessResponseDto:
@@ -995,6 +1038,57 @@ class AsyncObjectStorageClient:
         """
         _response = await self._raw_client.set_user_quota_object_storage(
             storage_unit_id, max_size_gb=max_size_gb, remove_limit=remove_limit, request_options=request_options
+        )
+        return _response.data
+
+    async def set_usage_alert_object_storage(
+        self,
+        storage_unit_id: str,
+        *,
+        threshold_gb: typing.Optional[float] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> ObjectStorageSuccessResponseDto:
+        """
+        Sets the usage level, in gigabytes, at which one email alert is sent for the storage unit. Send null to remove the alert. The alert does not limit storage. To limit storage, set a quota.
+
+        Parameters
+        ----------
+        storage_unit_id : str
+            Storage unit ID (UID)
+
+        threshold_gb : typing.Optional[float]
+            Usage level of the storage unit, in gigabytes, at which one email alert is sent. A whole number from 1 to 1,000,000. Send null to remove the alert. The alert does not limit storage.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        ObjectStorageSuccessResponseDto
+            Usage alert set successfully
+
+        Examples
+        --------
+        import asyncio
+
+        from americancloud import AsyncAmericancloudApi
+
+        client = AsyncAmericancloudApi(
+            token="YOUR_TOKEN",
+        )
+
+
+        async def main() -> None:
+            await client.object_storage.set_usage_alert_object_storage(
+                storage_unit_id="tenant$user",
+                threshold_gb=200.0,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.set_usage_alert_object_storage(
+            storage_unit_id, threshold_gb=threshold_gb, request_options=request_options
         )
         return _response.data
 
