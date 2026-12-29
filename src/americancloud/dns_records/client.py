@@ -102,7 +102,7 @@ class DnsRecordsClient:
             Record value (IP address, hostname, text, etc.)
 
         ttl : typing.Optional[float]
-            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
+            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them.
 
         priority : typing.Optional[int]
             Priority (required for MX and SRV records)
@@ -161,10 +161,14 @@ class DnsRecordsClient:
         priority: typing.Optional[int] = OMIT,
         weight: typing.Optional[int] = OMIT,
         port: typing.Optional[int] = OMIT,
+        current_content: typing.Optional[str] = OMIT,
+        current_priority: typing.Optional[int] = OMIT,
+        current_weight: typing.Optional[int] = OMIT,
+        current_port: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RecordResponseDto:
         """
-        Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+        Updates the record that `currentName` and `currentType` identify. When that name holds more than one value, send `currentContent` to select one. When several MX or SRV values have the same target, also send `currentPriority`, `currentWeight` and `currentPort`. When the update changes the name or the type, the record joins the values that the new name and type hold. A CNAME holds one value, so the update replaces the CNAME that the new name holds. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
 
         Parameters
         ----------
@@ -187,7 +191,7 @@ class DnsRecordsClient:
             Record value (IP address, hostname, text, etc.)
 
         ttl : typing.Optional[float]
-            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
+            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them.
 
         priority : typing.Optional[int]
             Priority (required for MX and SRV records)
@@ -197,6 +201,18 @@ class DnsRecordsClient:
 
         port : typing.Optional[int]
             Port (required for SRV records)
+
+        current_content : typing.Optional[str]
+            The present value of the record to update, as the record list shows it. Necessary when the name and type hold more than one value.
+
+        current_priority : typing.Optional[int]
+            Priority of the MX or SRV value to update. Use it when several values have the same target.
+
+        current_weight : typing.Optional[int]
+            Weight of the SRV value to update. Use it when several values have the same target.
+
+        current_port : typing.Optional[int]
+            Port of the SRV value to update. Use it when several values have the same target.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -233,6 +249,10 @@ class DnsRecordsClient:
             priority=priority,
             weight=weight,
             port=port,
+            current_content=current_content,
+            current_priority=current_priority,
+            current_weight=current_weight,
+            current_port=current_port,
             request_options=request_options,
         )
         return _response.data
@@ -244,9 +264,14 @@ class DnsRecordsClient:
         type: str,
         *,
         content: typing.Optional[str] = OMIT,
+        priority: typing.Optional[int] = OMIT,
+        weight: typing.Optional[int] = OMIT,
+        port: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> None:
         """
+        Deletes the values that match all the fields of the body. A request with no body deletes all the values with that name and type. A CNAME has one value, so the request always deletes it.
+
         Parameters
         ----------
         zone_id : str
@@ -259,7 +284,16 @@ class DnsRecordsClient:
             Record type
 
         content : typing.Optional[str]
-            Specific record value to remove. Used for multi-value MX/NS/TXT record sets to target a single entry.
+            Specific record value to remove. Used for a name that holds more than one value to target a single entry.
+
+        priority : typing.Optional[int]
+            Priority of the MX or SRV value to remove. Use it when several values have the same target.
+
+        weight : typing.Optional[int]
+            Weight of the SRV value to remove. Use it when several values have the same target.
+
+        port : typing.Optional[int]
+            Port of the SRV value to remove. Use it when several values have the same target.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -282,7 +316,14 @@ class DnsRecordsClient:
         )
         """
         _response = self._raw_client.delete_dns_records(
-            zone_id, name, type, content=content, request_options=request_options
+            zone_id,
+            name,
+            type,
+            content=content,
+            priority=priority,
+            weight=weight,
+            port=port,
+            request_options=request_options,
         )
         return _response.data
 
@@ -383,7 +424,7 @@ class AsyncDnsRecordsClient:
             Record value (IP address, hostname, text, etc.)
 
         ttl : typing.Optional[float]
-            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
+            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them.
 
         priority : typing.Optional[int]
             Priority (required for MX and SRV records)
@@ -450,10 +491,14 @@ class AsyncDnsRecordsClient:
         priority: typing.Optional[int] = OMIT,
         weight: typing.Optional[int] = OMIT,
         port: typing.Optional[int] = OMIT,
+        current_content: typing.Optional[str] = OMIT,
+        current_priority: typing.Optional[int] = OMIT,
+        current_weight: typing.Optional[int] = OMIT,
+        current_port: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> RecordResponseDto:
         """
-        Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+        Updates the record that `currentName` and `currentType` identify. When that name holds more than one value, send `currentContent` to select one. When several MX or SRV values have the same target, also send `currentPriority`, `currentWeight` and `currentPort`. When the update changes the name or the type, the record joins the values that the new name and type hold. A CNAME holds one value, so the update replaces the CNAME that the new name holds. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
 
         Parameters
         ----------
@@ -476,7 +521,7 @@ class AsyncDnsRecordsClient:
             Record value (IP address, hostname, text, etc.)
 
         ttl : typing.Optional[float]
-            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
+            Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them.
 
         priority : typing.Optional[int]
             Priority (required for MX and SRV records)
@@ -486,6 +531,18 @@ class AsyncDnsRecordsClient:
 
         port : typing.Optional[int]
             Port (required for SRV records)
+
+        current_content : typing.Optional[str]
+            The present value of the record to update, as the record list shows it. Necessary when the name and type hold more than one value.
+
+        current_priority : typing.Optional[int]
+            Priority of the MX or SRV value to update. Use it when several values have the same target.
+
+        current_weight : typing.Optional[int]
+            Weight of the SRV value to update. Use it when several values have the same target.
+
+        current_port : typing.Optional[int]
+            Port of the SRV value to update. Use it when several values have the same target.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -530,6 +587,10 @@ class AsyncDnsRecordsClient:
             priority=priority,
             weight=weight,
             port=port,
+            current_content=current_content,
+            current_priority=current_priority,
+            current_weight=current_weight,
+            current_port=current_port,
             request_options=request_options,
         )
         return _response.data
@@ -541,9 +602,14 @@ class AsyncDnsRecordsClient:
         type: str,
         *,
         content: typing.Optional[str] = OMIT,
+        priority: typing.Optional[int] = OMIT,
+        weight: typing.Optional[int] = OMIT,
+        port: typing.Optional[int] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> None:
         """
+        Deletes the values that match all the fields of the body. A request with no body deletes all the values with that name and type. A CNAME has one value, so the request always deletes it.
+
         Parameters
         ----------
         zone_id : str
@@ -556,7 +622,16 @@ class AsyncDnsRecordsClient:
             Record type
 
         content : typing.Optional[str]
-            Specific record value to remove. Used for multi-value MX/NS/TXT record sets to target a single entry.
+            Specific record value to remove. Used for a name that holds more than one value to target a single entry.
+
+        priority : typing.Optional[int]
+            Priority of the MX or SRV value to remove. Use it when several values have the same target.
+
+        weight : typing.Optional[int]
+            Weight of the SRV value to remove. Use it when several values have the same target.
+
+        port : typing.Optional[int]
+            Port of the SRV value to remove. Use it when several values have the same target.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -587,6 +662,13 @@ class AsyncDnsRecordsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.delete_dns_records(
-            zone_id, name, type, content=content, request_options=request_options
+            zone_id,
+            name,
+            type,
+            content=content,
+            priority=priority,
+            weight=weight,
+            port=port,
+            request_options=request_options,
         )
         return _response.data

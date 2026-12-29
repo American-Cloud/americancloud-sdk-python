@@ -148,11 +148,11 @@ class AmericancloudApi:
         self._database_regions: typing.Optional[DatabaseRegionsClient] = None
         self._database_infrastructure: typing.Optional[DatabaseInfrastructureClient] = None
         self._database_operations: typing.Optional[DatabaseOperationsClient] = None
+        self._ssh_keys: typing.Optional[SshKeysClient] = None
         self._dns_zones: typing.Optional[DnsZonesClient] = None
         self._dns_records: typing.Optional[DnsRecordsClient] = None
         self._kubernetes: typing.Optional[KubernetesClient] = None
         self._object_storage: typing.Optional[ObjectStorageClient] = None
-        self._ssh_keys: typing.Optional[SshKeysClient] = None
         self._block_storage: typing.Optional[BlockStorageClient] = None
         self._snapshots: typing.Optional[SnapshotsClient] = None
         self._whoami: typing.Optional[WhoamiClient] = None
@@ -303,6 +303,14 @@ class AmericancloudApi:
         return self._database_operations
 
     @property
+    def ssh_keys(self):
+        if self._ssh_keys is None:
+            from .ssh_keys.client import SshKeysClient  # noqa: E402
+
+            self._ssh_keys = SshKeysClient(client_wrapper=self._client_wrapper)
+        return self._ssh_keys
+
+    @property
     def dns_zones(self):
         if self._dns_zones is None:
             from .dns_zones.client import DnsZonesClient  # noqa: E402
@@ -333,14 +341,6 @@ class AmericancloudApi:
 
             self._object_storage = ObjectStorageClient(client_wrapper=self._client_wrapper)
         return self._object_storage
-
-    @property
-    def ssh_keys(self):
-        if self._ssh_keys is None:
-            from .ssh_keys.client import SshKeysClient  # noqa: E402
-
-            self._ssh_keys = SshKeysClient(client_wrapper=self._client_wrapper)
-        return self._ssh_keys
 
     @property
     def block_storage(self):
@@ -503,11 +503,11 @@ class AsyncAmericancloudApi:
         self._database_regions: typing.Optional[AsyncDatabaseRegionsClient] = None
         self._database_infrastructure: typing.Optional[AsyncDatabaseInfrastructureClient] = None
         self._database_operations: typing.Optional[AsyncDatabaseOperationsClient] = None
+        self._ssh_keys: typing.Optional[AsyncSshKeysClient] = None
         self._dns_zones: typing.Optional[AsyncDnsZonesClient] = None
         self._dns_records: typing.Optional[AsyncDnsRecordsClient] = None
         self._kubernetes: typing.Optional[AsyncKubernetesClient] = None
         self._object_storage: typing.Optional[AsyncObjectStorageClient] = None
-        self._ssh_keys: typing.Optional[AsyncSshKeysClient] = None
         self._block_storage: typing.Optional[AsyncBlockStorageClient] = None
         self._snapshots: typing.Optional[AsyncSnapshotsClient] = None
         self._whoami: typing.Optional[AsyncWhoamiClient] = None
@@ -658,6 +658,14 @@ class AsyncAmericancloudApi:
         return self._database_operations
 
     @property
+    def ssh_keys(self):
+        if self._ssh_keys is None:
+            from .ssh_keys.client import AsyncSshKeysClient  # noqa: E402
+
+            self._ssh_keys = AsyncSshKeysClient(client_wrapper=self._client_wrapper)
+        return self._ssh_keys
+
+    @property
     def dns_zones(self):
         if self._dns_zones is None:
             from .dns_zones.client import AsyncDnsZonesClient  # noqa: E402
@@ -688,14 +696,6 @@ class AsyncAmericancloudApi:
 
             self._object_storage = AsyncObjectStorageClient(client_wrapper=self._client_wrapper)
         return self._object_storage
-
-    @property
-    def ssh_keys(self):
-        if self._ssh_keys is None:
-            from .ssh_keys.client import AsyncSshKeysClient  # noqa: E402
-
-            self._ssh_keys = AsyncSshKeysClient(client_wrapper=self._client_wrapper)
-        return self._ssh_keys
 
     @property
     def block_storage(self):

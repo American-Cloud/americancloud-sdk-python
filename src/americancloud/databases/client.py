@@ -119,7 +119,7 @@ class DatabasesClient:
             Identifier of an existing infrastructure cluster to deploy the database on. Omit to provision new infrastructure.
 
         ssh_key : typing.Optional[str]
-            SSH key authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`.
+            Name of an SSH key on your account. The key is authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`.
 
         offering_id : typing.Optional[str]
             Identifier of the database offering to use.
@@ -702,7 +702,7 @@ class AsyncDatabasesClient:
             Identifier of an existing infrastructure cluster to deploy the database on. Omit to provision new infrastructure.
 
         ssh_key : typing.Optional[str]
-            SSH key authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`.
+            Name of an SSH key on your account. The key is authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`.
 
         offering_id : typing.Optional[str]
             Identifier of the database offering to use.

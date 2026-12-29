@@ -6119,7 +6119,7 @@ client.databases.create_databases(
 <dl>
 <dd>
 
-**ssh_key:** `typing.Optional[str]` — SSH key authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`.
+**ssh_key:** `typing.Optional[str]` — Name of an SSH key on your account. The key is authorized for access to the cluster. Required when creating a new cluster; omit only when deploying onto an existing `userClusterId`.
     
 </dd>
 </dl>
@@ -8724,6 +8724,212 @@ client.database_operations.get_status_database_operations(
 </dl>
 </details>
 
+## ssh-keys
+<details><summary><code>client.ssh_keys.<a href="src/americancloud/ssh_keys/client.py">list_ssh_keys</a>(...) -> ListSshKeysResponse</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from americancloud import AmericancloudApi
+from americancloud.environment import AmericancloudApiEnvironment
+
+client = AmericancloudApi(
+    token="<token>",
+    environment=AmericancloudApiEnvironment.PRODUCTION,
+)
+
+client.ssh_keys.list_ssh_keys()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**page:** `typing.Optional[int]` — Page number, 1-indexed. Defaults to 1 when omitted.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**page_size:** `typing.Optional[int]` — Items per page. Defaults to 100 when omitted; server cap 500.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ssh_keys.<a href="src/americancloud/ssh_keys/client.py">create_ssh_keys</a>(...) -> CreateSshKeyResponseDto</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+If publicKey is provided, registers your existing public key. If omitted, generates a new key pair and returns the private key (shown only once).
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from americancloud import AmericancloudApi
+from americancloud.environment import AmericancloudApiEnvironment
+
+client = AmericancloudApi(
+    token="<token>",
+    environment=AmericancloudApiEnvironment.PRODUCTION,
+)
+
+client.ssh_keys.create_ssh_keys(
+    name="my-ssh-key",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` — Name of the SSH key pair
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**public_key:** `typing.Optional[str]` — Public key to register. If provided, the key pair is registered using your existing key. If omitted, a new key pair is generated and the private key is returned.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.ssh_keys.<a href="src/americancloud/ssh_keys/client.py">delete_ssh_keys</a>(...)</code></summary>
+<dl>
+<dd>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from americancloud import AmericancloudApi
+from americancloud.environment import AmericancloudApiEnvironment
+
+client = AmericancloudApi(
+    token="<token>",
+    environment=AmericancloudApiEnvironment.PRODUCTION,
+)
+
+client.ssh_keys.delete_ssh_keys(
+    name="my-ssh-key",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `str` — Name of the SSH key pair to delete
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
 ## dns-zones
 <details><summary><code>client.dns_zones.<a href="src/americancloud/dns_zones/client.py">list_dns_zones</a>(...) -> ListDnsZonesResponse</code></summary>
 <dl>
@@ -9058,7 +9264,7 @@ client.dns_records.create_dns_records(
 <dl>
 <dd>
 
-**ttl:** `typing.Optional[float]` — Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
+**ttl:** `typing.Optional[float]` — Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them.
     
 </dd>
 </dl>
@@ -9114,7 +9320,7 @@ client.dns_records.create_dns_records(
 <dl>
 <dd>
 
-Updates the record that `currentName` and `currentType` identify. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
+Updates the record that `currentName` and `currentType` identify. When that name holds more than one value, send `currentContent` to select one. When several MX or SRV values have the same target, also send `currentPriority`, `currentWeight` and `currentPort`. When the update changes the name or the type, the record joins the values that the new name and type hold. A CNAME holds one value, so the update replaces the CNAME that the new name holds. An update that sends no `ttl` sets the TTL of the record to 14400 seconds. To keep the present TTL, send it again in `ttl`.
 </dd>
 </dl>
 </dd>
@@ -9208,7 +9414,7 @@ client.dns_records.update_dns_records(
 <dl>
 <dd>
 
-**ttl:** `typing.Optional[float]` — Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. For MX, NS and TXT records, one TTL applies to all values with that name and type, so a create or an update sets the TTL of each of them.
+**ttl:** `typing.Optional[float]` — Time to live in seconds (60–86400). A request that sends no `ttl` uses 14400, on a create and on an update. One TTL applies to all values with the same name and type, so a create or an update sets the TTL of each of them.
     
 </dd>
 </dl>
@@ -9240,6 +9446,38 @@ client.dns_records.update_dns_records(
 <dl>
 <dd>
 
+**current_content:** `typing.Optional[str]` — The present value of the record to update, as the record list shows it. Necessary when the name and type hold more than one value.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**current_priority:** `typing.Optional[int]` — Priority of the MX or SRV value to update. Use it when several values have the same target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**current_weight:** `typing.Optional[int]` — Weight of the SRV value to update. Use it when several values have the same target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**current_port:** `typing.Optional[int]` — Port of the SRV value to update. Use it when several values have the same target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -9255,6 +9493,20 @@ client.dns_records.update_dns_records(
 <details><summary><code>client.dns_records.<a href="src/americancloud/dns_records/client.py">delete_dns_records</a>(...)</code></summary>
 <dl>
 <dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Deletes the values that match all the fields of the body. A request with no body deletes all the values with that name and type. A CNAME has one value, so the request always deletes it.
+</dd>
+</dl>
+</dd>
+</dl>
 
 #### 🔌 Usage
 
@@ -9317,7 +9569,31 @@ client.dns_records.delete_dns_records(
 <dl>
 <dd>
 
-**content:** `typing.Optional[str]` — Specific record value to remove. Used for multi-value MX/NS/TXT record sets to target a single entry.
+**content:** `typing.Optional[str]` — Specific record value to remove. Used for a name that holds more than one value to target a single entry.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**priority:** `typing.Optional[int]` — Priority of the MX or SRV value to remove. Use it when several values have the same target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**weight:** `typing.Optional[int]` — Weight of the SRV value to remove. Use it when several values have the same target.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**port:** `typing.Optional[int]` — Port of the SRV value to remove. Use it when several values have the same target.
     
 </dd>
 </dl>
@@ -11235,212 +11511,6 @@ client.object_storage.delete_bucket_object_storage(
 <dd>
 
 **purge_objects:** `typing.Optional[bool]` — Whether to purge objects in the bucket (default: true)
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-## ssh-keys
-<details><summary><code>client.ssh_keys.<a href="src/americancloud/ssh_keys/client.py">list_ssh_keys</a>(...) -> ListSshKeysResponse</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from americancloud import AmericancloudApi
-from americancloud.environment import AmericancloudApiEnvironment
-
-client = AmericancloudApi(
-    token="<token>",
-    environment=AmericancloudApiEnvironment.PRODUCTION,
-)
-
-client.ssh_keys.list_ssh_keys()
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**page:** `typing.Optional[int]` — Page number, 1-indexed. Defaults to 1 when omitted.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**page_size:** `typing.Optional[int]` — Items per page. Defaults to 100 when omitted; server cap 500.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.ssh_keys.<a href="src/americancloud/ssh_keys/client.py">create_ssh_keys</a>(...) -> CreateSshKeyResponseDto</code></summary>
-<dl>
-<dd>
-
-#### 📝 Description
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-If publicKey is provided, registers your existing public key. If omitted, generates a new key pair and returns the private key (shown only once).
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from americancloud import AmericancloudApi
-from americancloud.environment import AmericancloudApiEnvironment
-
-client = AmericancloudApi(
-    token="<token>",
-    environment=AmericancloudApiEnvironment.PRODUCTION,
-)
-
-client.ssh_keys.create_ssh_keys(
-    name="my-ssh-key",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**name:** `str` — Name of the SSH key pair
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**public_key:** `typing.Optional[str]` — Public key to register. If provided, the key pair is registered using your existing key. If omitted, a new key pair is generated and the private key is returned.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
-    
-</dd>
-</dl>
-</dd>
-</dl>
-
-
-</dd>
-</dl>
-</details>
-
-<details><summary><code>client.ssh_keys.<a href="src/americancloud/ssh_keys/client.py">delete_ssh_keys</a>(...)</code></summary>
-<dl>
-<dd>
-
-#### 🔌 Usage
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-```python
-from americancloud import AmericancloudApi
-from americancloud.environment import AmericancloudApiEnvironment
-
-client = AmericancloudApi(
-    token="<token>",
-    environment=AmericancloudApiEnvironment.PRODUCTION,
-)
-
-client.ssh_keys.delete_ssh_keys(
-    name="my-ssh-key",
-)
-
-```
-</dd>
-</dl>
-</dd>
-</dl>
-
-#### ⚙️ Parameters
-
-<dl>
-<dd>
-
-<dl>
-<dd>
-
-**name:** `str` — Name of the SSH key pair to delete
     
 </dd>
 </dl>

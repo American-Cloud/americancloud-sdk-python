@@ -8,6 +8,64 @@ See [`VERSIONING.md`](./VERSIONING.md) for how SDK versions relate to the API ve
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-29
+
+Tracks API 1.14.0. A DNS name can now hold several A, AAAA and SRV records. No
+method or type is removed or renamed. The sync client and the async client have
+the same changes.
+
+### Action needed: code that changes DNS records
+
+- `dns_records.create_dns_records` adds a second A, AAAA or SRV record on a
+  name. Before, it replaced the first one. To change a record, use
+  `dns_records.update_dns_records`.
+- `dns_records.update_dns_records` needs `current_content` when the name and
+  the type hold more than one value. Without it, the call raises
+  `BadRequestError`. Before, the update added a value.
+- `dns_records.update_dns_records` on a single MX, NS or TXT value replaces
+  that value. Before, it added a value. To add a value, use
+  `dns_records.create_dns_records`.
+- An update that moves a record to a different name or type adds it to the A,
+  AAAA or SRV values that the new name holds. Before, it replaced those values.
+  To replace a value, update the record on the new name, then delete the old
+  record.
+
+### Added
+
+- `current_content`, `current_priority`, `current_weight` and `current_port` on
+  `UpdateRecordDto` (`dns_records.update_dns_records`), and `priority`,
+  `weight` and `port` on `DeleteRecordBody` (`dns_records.delete_dns_records`).
+  They select one value of a name.
+
+### Changed
+
+- All A, AAAA and SRV values of one name share one TTL, as MX, NS and TXT do.
+- `dns_records.create_dns_records` and `dns_records.update_dns_records` raise
+  `ConflictError` when the record exists already. This does not apply to
+  `CNAME`, which holds one value.
+- `content` on `DeleteRecordBody` also selects one A, AAAA or SRV value.
+  Before, the delete removed all of them.
+- `vms.reset_password_vms` raises `ConflictError` when the VM is not stopped.
+- `databases.create_databases` for new infrastructure raises `BadRequestError`
+  with `code` `ssh_key_not_found` when `ssh_key` is not the name of an SSH key
+  on your account. The name is one line of at most 255 characters.
+- `load_balancer_ip` in `databases.modify_load_balancer_databases` is an IPv4
+  address. Other text gives a `400`.
+- `database_infrastructure.create_backup_repo_database_infrastructure` and
+  `database_infrastructure.update_backup_repo_database_infrastructure` raise
+  `BadRequestError` with `code` `backup_repo_value_invalid` when
+  `access_key_id`, `access_key_secret` or `path_prefix` holds a line break or a
+  control character inside the value, or when a key holds only spaces. A space
+  or a line break at an end of a value is ignored.
+
+### Fixed
+
+- An update that changes the name or the type of one DNS value no longer
+  removes the other values of the old name.
+- An update can change the type of a record to or from `CNAME` on the same
+  name.
+- A password reset that fails gives a `500` with a correct message.
+
 ## [1.13.0] - 2026-12-21
 
 Tracks API 1.13.0. API 1.12.0 had no SDK release, so this version also holds its
@@ -525,7 +583,8 @@ These fields keep their values and describe the worker nodes only:
   networks, ACLs, firewall, port-forwarding, load-balancer and egress rules),
   public IPs, DNS, managed databases, Kubernetes, object storage, and WordPress.
 
-[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-python/compare/v1.13.0...HEAD
+[Unreleased]: https://github.com/American-Cloud/americancloud-sdk-python/compare/v1.14.0...HEAD
+[1.14.0]: https://github.com/American-Cloud/americancloud-sdk-python/releases/tag/v1.14.0
 [1.13.0]: https://github.com/American-Cloud/americancloud-sdk-python/releases/tag/v1.13.0
 [1.11.1]: https://github.com/American-Cloud/americancloud-sdk-python/releases/tag/v1.11.1
 [1.11.0]: https://github.com/American-Cloud/americancloud-sdk-python/releases/tag/v1.11.0
